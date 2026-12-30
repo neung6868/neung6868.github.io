@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; frame-src blob:; object-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>학교생활 포트폴리오 · Campus Portfolio</title>
+<style id="cpStyle">
+/* 화면 색상과 공통 요소 */
+*{box-sizing:border-box}
+:root{--navy:#002c5f;--blue:#0066cc;--active:#075fc6;--bg:#f5f7fa;--white:#fff;--paper:#fff;--soft:#f7f9fc;--txt:#1a1a1a;--strong:#142743;--sub:#64748b;--border:#e2e8f0;--light:#eaf3ff;--green:#06805d;--mint:#e6f8f1;--orange:#c45a07;--peach:#fff2e4;--red:#d43838;--rose:#ffeded;--lilac:#f1eeff;--purple:#7254c9;--side:244px;--pad:clamp(22px,2.3vw,42px);--gap:20px;color-scheme:light}
+html.night{--bg:#0e1726;--white:#172438;--paper:#1a2940;--soft:#1f3049;--txt:#e9eff8;--strong:#f6f9ff;--sub:#a5b5cf;--border:#304059;--light:#1b395d;--blue:#79b9ff;--green:#53d9aa;--mint:#113c38;--orange:#ffb96e;--peach:#482f20;--red:#ff8989;--rose:#44232e;--lilac:#342e56;--purple:#c3b2ff;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",Arial,sans-serif;letter-spacing:-.035em;overflow-wrap:anywhere;word-break:keep-all}
+button,input,textarea,select{font:inherit;letter-spacing:inherit;color:inherit}
+button,a{cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+button{display:inline-flex;gap:7px;align-items:center;justify-content:center;text-align:center;background:none;padding:0;border:0;line-height:1.4;font-weight:600}
+button:disabled{opacity:.38;cursor:default}
+button:hover:not(:disabled){color:var(--blue)}
+a{color:var(--blue)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #3695ff;outline-offset:3px}
+svg.i{width:19px;height:19px;flex:none;vertical-align:middle}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4,b,strong{color:var(--strong);font-weight:700}
+h1{font-size:21px;letter-spacing:-.06em}
+h2{font-size:18px;line-height:1.4;letter-spacing:-.05em}
+h3{font-size:16px;letter-spacing:-.045em}h4{font-size:14px}
+small,.small{font-size:12px}small,.sub{color:var(--sub)}.blue{color:var(--blue)}.good{color:var(--green)}.bad{color:var(--red)}.soon{color:var(--orange)}
+.row,.between,.wrap,.tools,.head,.top,.file,.line{display:flex;align-items:center;gap:10px;min-width:0}
+.between,.head{justify-content:space-between}
+.wrap,.tools{flex-wrap:wrap}.tools{gap:8px}.grow{flex:1;min-width:0}.end{margin-left:auto}
+.stack{display:grid;gap:var(--gap);min-width:0;grid-template-columns:minmax(0,1fr)}
+.tight{gap:12px}.grid,.two,.stats,.duo,.three,.listCards{display:grid;gap:var(--gap);min-width:0}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.duo{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr)}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.listCards{grid-template-columns:repeat(auto-fill,minmax(min(100%,295px),1fr))}
+.grid>*,.two>*,.three>*,.duo>*,.stats>*{min-width:0}
+.full{grid-column:1/-1}.cut{text-overflow:ellipsis;overflow:hidden;white-space:nowrap;min-width:0;display:block}.pre{white-space:pre-wrap;word-break:normal}
+.mt{margin-top:16px}.mb{margin-bottom:16px}
+.btn,.icon,.seg,.chip,.badge,.square,.tag{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.btn,select,input:not([type=checkbox]),textarea{min-width:0;max-width:100%;border:1px solid var(--border);background:var(--white);border-radius:7px;min-height:40px;padding:8px 12px;outline:none}
+.btn{font-size:13px;font-weight:600;white-space:nowrap;color:var(--strong);box-shadow:0 1px 2px #001d4005}
+.btn:hover:not(:disabled){border-color:var(--blue);background:var(--light)}
+.btn.primary,.btn.primary:hover:not(:disabled){background:#0066cc;color:white;border-color:transparent}
+.btn.primary:hover:not(:disabled){background:#004fa7}
+.btn.danger,.btn.danger:hover:not(:disabled){background:#c83333;color:white;border-color:transparent}
+.btn.sm{min-height:32px;padding:5px 10px;font-size:12px}.btn .i,.sm .i{width:16px;height:16px}
+.icon{height:34px;width:34px;border-radius:7px;color:var(--sub)}
+.icon:hover:not(:disabled),.icon.selected{background:var(--light);color:var(--blue)}
+.icon.bad{color:var(--red)}.icon.gold{color:#e99a16}
+.icon.sm{width:29px;height:29px}
+.icon.gold svg,.icon.selected svg.markIcon{fill:currentColor}
+.badge,.tag,.chip{border-radius:5px;padding:4px 9px;font-size:12px;line-height:1.4;gap:5px;max-width:100%}
+.badge{background:var(--light);color:var(--blue);font-weight:700}
+.badge.green,.square.green{background:var(--mint);color:var(--green)}
+.badge.orange,.square.orange{background:var(--peach);color:var(--orange)}
+.badge.red,.square.red{background:var(--rose);color:var(--red)}
+.badge.purple,.square.purple{background:var(--lilac);color:var(--purple)}
+.tag,.chip{color:var(--sub);background:var(--soft);font-weight:500}
+.chip.on,.chip:hover{background:var(--light);color:var(--blue)}
+.square{width:38px;height:38px;border-radius:9px;color:var(--blue);background:var(--light)}
+.square .i{width:21px;height:21px}
+.seg{flex-wrap:wrap;gap:3px;padding:3px;background:var(--bg);border-radius:8px}
+.seg button{color:var(--sub);border-radius:6px;padding:7px 12px;font-size:13px}
+.seg button.on{color:var(--blue);background:var(--white);box-shadow:0 1px 4px #01234a1a}
+input:not([type=checkbox]):focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--light)}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--blue);margin:0;flex:none;cursor:pointer}
+input::placeholder,textarea::placeholder{color:var(--sub);opacity:.78}
+textarea{min-height:88px;resize:vertical}
+label.field{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;align-content:start}
+label.field>span,.label{font-weight:600;color:var(--strong);font-size:13px}
+.check{display:flex;align-items:center;gap:8px;cursor:pointer}
+.field :is(input,select,textarea){width:100%}
+.note{padding:14px 16px;border:1px solid var(--border);border-radius:8px;color:var(--sub);font-size:13px;background:var(--soft);line-height:1.75}
+.note.alert{background:var(--peach);color:var(--orange);border-color:transparent}
+hr{margin:18px 0;border:none;border-top:1px solid var(--border)}
+/* 사이드바, 도구 모음과 모바일 탐색 */
+aside{position:fixed;inset:0 auto 0 0;background:var(--white);border-right:1px solid var(--border);width:var(--side);display:flex;flex-direction:column;z-index:15}
+.brand{padding:0 22px;min-height:84px;gap:10px;justify-content:flex-start;text-align:left}
+.brand svg{width:37px;flex:none}.brand b{display:block;font-size:17px;letter-spacing:-.065em;line-height:1.45;white-space:nowrap}.brand small{font:500 12px Arial;letter-spacing:.03em}
+nav{flex:1;overflow-y:auto;scrollbar-width:thin;padding:10px 15px}
+aside .nav{display:flex;width:100%;justify-content:flex-start;text-align:left;gap:14px;white-space:nowrap;padding:0 15px;min-height:45px;border-radius:8px;font-weight:500;color:var(--sub);margin-bottom:3px;font-size:14px}
+.nav .i{width:20px;height:20px}
+.nav:hover:not(:disabled){background:var(--soft)}
+.nav.active,.nav.active:hover:not(:disabled){color:var(--blue);background:var(--light);font-weight:700}
+.group{display:block;font-size:11px;letter-spacing:.035em;font-weight:600;color:var(--sub);opacity:.85;margin:25px 0 9px 16px}
+aside footer{margin:0 15px;padding:14px 0;border-top:1px solid var(--border)}
+aside footer .nav{margin:0}
+#shell{margin-left:var(--side)}
+.top{position:sticky;top:0;z-index:10;background:var(--white);height:74px;padding:0 var(--pad);border-bottom:1px solid var(--border);gap:17px}
+.top .icon{color:var(--strong);position:relative}.top .icon svg{width:21px;height:21px}
+.top .icon:first-child{margin-left:-6px;color:var(--sub)}
+.search{padding:0 12px;height:39px;background:var(--soft);border:1px solid var(--border);border-radius:8px;justify-content:flex-start;color:var(--sub);font-size:13px;font-weight:400;width:clamp(200px,23vw,354px);gap:10px}
+kbd{margin-left:auto;border:1px solid var(--border);border-radius:4px;padding:3px 5px;font:11px Arial;letter-spacing:0;background:var(--white)}
+.vline{width:1px;height:24px;background:var(--border)}
+.dot{height:8px;width:8px;border-radius:50%;background:#f45a42;border:1px solid var(--white);position:absolute;top:5px;right:6px}
+.avatar{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;object-fit:cover;background:#dcecff;color:#00438b;flex:none;overflow:hidden}
+.avatar svg{height:100%;width:100%}
+.avatar.big{width:68px;height:68px}.account{gap:10px}.account .i{width:15px}
+main{margin:auto;max-width:1700px;padding:26px var(--pad) 40px;outline:none}
+#shade,#bottom{display:none}
+@media(min-width:1001px){
+.slim{--side:76px}.slim aside span,.slim .group{display:none}.slim .brand,.slim .nav{justify-content:center;padding:0}
+.slim .nav:nth-of-type(2),.slim .nav:nth-of-type(6),.slim .nav:nth-of-type(11){margin-top:20px}
+}
+/* 대시보드 */
+.panel,.metric,.record,.hero{border:1px solid var(--border);background:var(--white);border-radius:13px;box-shadow:0 2px 5px #102e5504}
+.panel{padding:21px 23px;min-width:0}
+.head{margin-bottom:17px;flex-wrap:wrap;min-height:27px}
+.more{font-size:13px;font-weight:500;gap:3px;color:var(--sub)}
+.more svg.i{height:15px;width:15px}
+.hero{border:none;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(108deg,#002750 0%,#003872 60%,#05529a 100%);color:white;display:flex;align-items:center;padding:24px 30px;min-height:178px}
+.hero h2{font-size:clamp(24px,2.05vw,31px);color:white;letter-spacing:-.055em;margin-bottom:6px}
+.hero .meta{color:#d2e4f9;gap:11px;font-size:14px}.meta em{width:1px;height:12px;background:#99badd77}
+.hero .btn{background:white;border:none;color:#03396e;min-height:36px;padding:7px 14px;gap:8px}
+.hero .btn:hover{background:#dfedff}
+.hero .hint{color:#d5e8ff;font-size:12px;font-weight:500;gap:2px}
+.hero .hint:hover{color:white;text-decoration:underline}
+.hero .tools{margin-top:20px;gap:15px}.heroText{max-width:57%}
+.blueprint{position:absolute;inset:0 0 0 auto;height:100%;width:59%;z-index:-1;pointer-events:none}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#9edbff15 1px,transparent 1px),linear-gradient(90deg,#9edbff15 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(to right,transparent 31%,black)}
+.metric{padding:19px 21px 18px;position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;align-items:stretch;justify-content:flex-start;cursor:pointer}
+.metric:hover{border-color:#8ebbf2}
+.metric .title{color:var(--sub);font-size:14px;font-weight:600}
+.metric .square{position:absolute;top:18px;right:18px;width:35px;height:35px}
+.metric strong{font:700 32px/1.14 Arial,sans-serif;letter-spacing:-.045em}
+.metric .num{display:flex;align-items:baseline;gap:6px}
+.metric .num span{font:500 14px Arial,"Malgun Gothic",sans-serif;letter-spacing:-.025em;color:var(--sub)}
+.metric .foot{color:var(--sub);font-size:12px;font-weight:500;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:auto;min-height:18px}
+.track{height:6px;border-radius:4px;background:var(--border);overflow:hidden}
+.track div{height:100%;background:#1477df;border-radius:inherit}
+.metric .track{height:5px;flex:1;min-width:38px;background:var(--light)}
+.metric .foot strong{font:600 12px Arial;color:var(--blue)}
+.chart{height:236px;position:relative;min-width:0}.chart svg{width:100%;height:100%;overflow:visible;display:block}
+.chart text{font:12px Arial,"Malgun Gothic","Noto Sans CJK KR",sans-serif;letter-spacing:-.01em;fill:var(--sub)}
+.chart text.val{font:bold 12px Arial;fill:var(--blue)}
+.legend{gap:14px;font-size:12px;color:var(--sub)}.legend span{display:flex;gap:6px;align-items:center}
+.legend i{height:8px;width:8px;border-radius:100%;background:#0672dc}
+.legend i.dash{height:0;width:15px;border-radius:0;background:none;border-bottom:2px dashed #e9a247}
+.line,.file{padding:13px 0;border-bottom:1px solid var(--border);gap:13px}
+.line:last-child,.file:last-child{border-bottom:none;padding-bottom:0}
+.line:first-child,.file:first-child{padding-top:0}
+.line button.grow,.file button.grow,button.txt{text-align:left;display:block;font-weight:500}
+.line b,.file b{display:block;line-height:1.55}.line small,.file small{display:block;margin-top:3px;line-height:1.5}
+button:hover b,button:hover h3{color:var(--blue)}
+.line .dd{min-width:49px;white-space:nowrap;font-family:Arial,sans-serif;font-size:12px;letter-spacing:0;padding:6px}
+.line.done b{text-decoration:line-through;color:var(--sub)}
+.line .date{font:12px Arial,sans-serif;color:var(--sub);white-space:nowrap}
+.type{border-left:3px solid var(--blue);padding-left:12px}
+.empty{padding:36px 15px;color:var(--sub);text-align:center;display:flex;gap:11px;flex-direction:column;justify-content:center;align-items:center;font-size:13px}
+.empty svg{color:var(--blue)}.empty .i{width:26px;height:26px}
+/* 세부 화면, 달력과 입력 창 */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters select,.filters input{font-size:13px;min-height:38px}.filters input{flex:1;min-width:min(180px,100%)}
+.record{padding:20px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.record .pic{height:148px;width:calc(100% + 40px);margin:-20px -20px 0;object-fit:cover;cursor:zoom-in}
+.record p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:400;color:var(--sub);font-size:13px;margin-top:7px}
+.record .tail{margin-top:auto;border-top:1px solid var(--border);padding-top:13px}
+.timeline{border-left:2px solid var(--border);margin:0 0 0 9px;padding-left:26px}
+.moment{position:relative;margin-bottom:19px}.moment:before{position:absolute;content:"";width:10px;height:10px;background:var(--blue);border:4px solid var(--bg);left:-36px;top:3px;border-radius:50%}
+.moment .record{margin-top:8px}.moment .pic{height:210px}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--border);text-align:left;overflow-wrap:anywhere}
+th{background:var(--soft);color:var(--sub);font-weight:600;font-size:12px}
+td:last-child{text-align:right}tr:last-child td{border-bottom:none}
+details>summary{cursor:pointer;font-weight:600;color:var(--strong)}
+details[open]>summary{margin-bottom:14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.cal>div{text-align:center;background:var(--soft);padding:8px;font-size:12px}
+.day{border-top:1px solid var(--border);border-left:1px solid var(--border);min-height:104px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;text-align:left;padding:7px;font-weight:500;vertical-align:top;align-content:start}
+.day:nth-child(7n+1){border-left:0}.day:nth-child(7n){color:var(--red)}.day.dim{background:var(--soft);color:var(--sub)}
+.day.today b{background:var(--active);color:white;border-radius:50%}
+.day b{display:inline-flex;justify-content:center;align-items:center;font-size:13px;width:25px;height:25px;color:inherit}
+.day.sel{box-shadow:inset 0 0 0 2px var(--blue)}.day:hover{background:var(--light)}
+.day .badge{display:block;text-align:left;font-size:11px;margin:3px 0 0;padding:4px 6px}
+.week .day{min-height:160px}.timings{display:grid;grid-template-columns:88px 1fr;gap:10px;align-items:start}
+dialog{padding:0;width:min(740px,95vw);max-width:96vw;max-height:92dvh;background:var(--white);color:var(--txt);border:none;border-radius:15px;box-shadow:0 24px 90px #081a4540}
+dialog::backdrop{background:#091f4066;backdrop-filter:blur(2px)}
+dialog.smallwin{width:min(510px,95vw)}dialog.largewin{width:min(1000px,96vw)}
+.dtop,.dbottom{padding:17px 23px;position:sticky;top:0;z-index:2;background:var(--white);border-bottom:1px solid var(--border)}
+.dbottom{top:auto;bottom:0;border-top:1px solid var(--border);border-bottom:0}
+.inside{padding:22px 24px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+/* 과목별 평가 기준은 성적 입력과 구분한다. */
+.rubric{min-width:0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.rubricRow{display:grid;grid-template-columns:92px 126px minmax(0,1fr);align-items:center;gap:14px;padding:7px 15px}
+.rubricRow+.rubricRow{border-top:1px solid var(--border)}
+.rubricHead{padding-block:10px;background:var(--soft);color:var(--sub);font-weight:600;font-size:12px}
+.rubricName{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--strong)}
+.rubricName i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--tone)}
+.weightBox{position:relative;min-width:0}
+.weightBox>span{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--sub);pointer-events:none}
+.rubric input:not([type=checkbox]){width:100%;padding:7px 10px;min-height:38px;font-size:13px}
+.rubric .weightBox input[type=number]{padding-right:29px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;appearance:textfield}
+.weightBox input::-webkit-inner-spin-button,.weightBox input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.rubricFoot{padding:12px 15px 15px;background:var(--soft);border-top:1px solid var(--border);font-size:13px}
+.rubricFoot .between{flex-wrap:wrap;gap:4px 10px}
+.ratioBar{display:flex;height:7px;background:var(--border);border-radius:4px;overflow:hidden;margin-top:9px}
+.ratioBar i{display:block;height:100%;background:var(--tone)}
+.rubricRow .methodText{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.rubricRow .weightText{color:var(--blue);font-weight:700;font-variant-numeric:tabular-nums}
+.rubric details{border-top:1px solid var(--border);padding:11px 15px;font-size:13px}
+.rubric details textarea{width:100%;min-height:64px}
+@media(max-width:540px){
+.rubricRow{grid-template-columns:77px 79px minmax(0,1fr);gap:7px;padding:8px}
+.rubricName{gap:5px;font-size:12px}.rubricName i{width:6px;height:6px}
+.rubric .weightBox input[type=number]{padding-left:4px;padding-right:22px}
+.weightBox>span{right:7px;font-size:12px}
+.rubric input:not([type=checkbox]){padding-inline:7px;min-height:40px}
+.rubricHead,.rubric .methodText{font-size:12px}.rubricFoot{padding:12px 10px}
+}
+@media(max-width:370px){
+.rubricRow{grid-template-columns:69px minmax(0,1fr)}.rubricHead{display:none}
+.rubricRow>:nth-child(3){grid-column:1/-1}.rubricRow .methodText{padding-left:11px}
+}
+.formgrid h3{border-top:1px solid var(--border);padding-top:18px;margin-top:6px}.formgrid h3:first-child{padding:0;border:none;margin:0}
+.drop{position:relative;padding:22px 10px;display:flex;gap:7px;flex-direction:column;align-items:center;border-radius:9px;border:1px dashed #94b1d4;color:var(--blue);background:var(--soft);text-align:center;cursor:pointer}
+.drop.over,.drop:focus-within{background:var(--light);outline:2px solid var(--blue)}
+.drop input{position:absolute;width:100%;height:100%;opacity:0;inset:0;cursor:pointer}
+.thumb{object-fit:cover;width:51px;height:47px;border-radius:6px;cursor:zoom-in;display:block}
+.gallery{display:flex;flex-wrap:wrap;gap:8px}.gallery img{height:116px;width:146px;max-width:100%;border-radius:6px;object-fit:cover;cursor:zoom-in}
+.zoom{overflow:auto;max-height:72vh;text-align:center}.zoom img{max-width:100%;max-height:68vh;cursor:zoom-in}.zoom img.enlarge{max-width:none;max-height:none;cursor:zoom-out}
+dl{margin:0;display:grid;grid-template-columns:minmax(85px,24%) 1fr;gap:13px}dt{color:var(--sub);font-size:13px}dd{margin:0;white-space:pre-wrap}
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;z-index:1000;background:#0a2e55;color:white;border-radius:9px;box-shadow:0 6px 24px #00163629;padding:12px 21px;font-size:14px;pointer-events:none}
+#toast:empty{display:none}#toast.error{background:#a32c28}
+pre{max-height:61vh;overflow:auto;padding:14px;background:var(--soft);font:13px/1.6 monospace;letter-spacing:0}
+.portgrid{display:grid;grid-template-columns:310px minmax(0,1fr);align-items:start;gap:var(--gap)}
+.config{max-height:calc(100dvh - 175px);overflow-y:auto;position:sticky;top:91px;scrollbar-width:thin;padding:16px}
+.sort{display:flex;gap:3px;align-items:center;font-size:13px}
+.sort label{flex:1}.sort+.sort{margin-top:9px}
+.sheet{width:100%;max-width:210mm;margin:auto;background:white;color:#1d334d;padding:7%;box-shadow:0 2px 10px #002c5f0a;border:1px solid #e2e8f0;--blue:#0066cc;--strong:#002c5f;--sub:#52687e;--border:#d8e1ec;--soft:#f8f9fc;--light:#eaf3ff}
+.sheet section{margin:0 0 28px}
+.sheet h2{font-size:19px;border-bottom:2px solid #002c5f;padding-bottom:9px;margin:0 0 16px}
+.sheet .cover{margin-bottom:25px;border-top:6px solid #002c5f;border-bottom:1px solid #bdcfe1;padding:50px 0}
+.cover h1{font-size:clamp(27px,3vw,42px);margin:10px 0}
+.sheet article{margin:0 0 18px}.sheet article p{margin-top:6px;white-space:pre-wrap;font-size:13px}
+.sheet article p b{margin-right:12px}
+.sheet .gallery img{object-fit:contain;max-width:48%;height:auto;width:auto;max-height:62mm}
+.sheet .timeline{margin-top:14px}
+#printer{display:none}
+.camera{display:none}.cameraPicker{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+@media(pointer:coarse),(max-width:760px){.camera{display:inline-flex;position:relative;cursor:pointer;overflow:hidden}}
+@media(max-width:1280px){
+:root{--side:218px;--gap:16px;--pad:22px}
+.brand{padding:0 15px;gap:8px}.brand b{font-size:16px}nav{padding:6px 12px}aside .nav{padding:0 12px;gap:12px;font-size:13px}
+.panel{padding:19px}.metric{padding:17px}.metric .square{top:14px;right:13px;width:30px;height:30px}.metric .i{width:17px;height:17px}
+.top{gap:12px}.duo{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.portgrid{grid-template-columns:275px minmax(0,1fr)}
+}
+@media(max-height:820px){.brand{min-height:70px}.group{margin-top:16px}aside .nav{min-height:39px}aside footer{padding:8px 0}}
+@media(max-width:1000px){
+:root{--side:243px;--pad:19px;--gap:14px}
+aside{transform:translateX(-101%)}.opened aside{transform:none}.opened #shade{display:block;position:fixed;inset:0;z-index:14;background:#08244573}
+#shell{margin:0}.top{height:65px}.search{width:215px}main{padding-top:18px}.hero{padding:23px}.metric{padding:15px}.metric strong{font-size:28px}.metric .num span{font-size:13px}.metric .square{width:27px;height:27px;top:11px;right:10px}.panel{padding:17px}
+}
+@media(max-width:850px){
+.duo,.portgrid{grid-template-columns:minmax(0,1fr)}.config{position:static;max-height:none}
+.metric .title{font-size:13px}.hero .meta{font-size:13px;gap:8px}.blueprint{right:0;width:56%}
+}
+@media(max-width:760px){
+:root{--pad:15px;--gap:12px}
+.top{gap:6px;height:60px}.top .vline,.account span:not(.avatar),.account>.i,.search span,kbd,.desk{display:none}
+.search{width:32px;justify-content:center;background:none;border:none;padding:0;color:var(--strong)}.top h1{font-size:18px}.top .icon,.top .avatar{width:32px;height:32px}
+main{padding-top:15px;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.stats,.three{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}
+#bottom{border-top:1px solid var(--border);background:var(--white);position:fixed;bottom:0;inset-inline:0;z-index:11;display:flex;align-items:center;justify-content:space-around;height:calc(65px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+#bottom button{width:20%;flex-direction:column;gap:3px;font-size:11px;color:var(--sub);height:58px}#bottom button.on{color:var(--blue)}
+#bottom .square{background:#0066cc;color:white;border-radius:13px;width:43px;height:43px}
+.hero{padding:20px;min-height:158px}.heroText{max-width:68%}.hero .meta{font-size:12px}.hero .tools{margin-top:17px;gap:9px}.hero h2{font-size:22px}.hero .btn{font-size:12px;min-height:34px;padding:6px 10px}.blueprint{opacity:.9;right:-1%;width:56%;top:4%}
+.chart{height:215px}.panel{padding:16px}.metric{gap:7px;padding:15px}.head{margin-bottom:16px}h2{font-size:16px}.btn{white-space:normal}
+.filters>*{flex:auto}.filters>.icon{flex:0 0 35px}.filters input{flex-basis:100%}.filters select{max-width:100%}.toolbar>.tools{gap:6px}.toolbar{gap:9px}
+.formgrid{gap:13px}.inside,.dtop,.dbottom{padding:16px}.day{min-height:72px;padding:4px}.day .badge{padding:3px;font-size:10px}
+#toast{bottom:86px}dialog{max-height:94dvh}.week .day{min-height:95px}
+table,thead,tbody,tr,td{display:block}thead{display:none}tr{padding:11px 0;border-bottom:1px solid var(--border)}td{display:flex;justify-content:space-between;text-align:right;gap:10px;border:none;padding:4px 0}td:before{content:attr(data-label);color:var(--sub);flex:none}
+td .tools{justify-content:flex-end}
+}
+@media(max-width:540px){
+.hero{padding:18px 16px;min-height:166px}.hero h2{font-size:21px}.heroText{max-width:100%}.hero .meta{max-width:220px;gap:3px 7px}.hero em:nth-of-type(2){display:none}.hero .meta span:last-child{width:100%}.blueprint{width:55%;top:0;right:-1.5%;opacity:.92}
+.hero .tools{gap:10px;margin-top:13px}.hero .hint{font-size:11px;text-shadow:0 0 4px #002c5f}.hero .meta{position:relative}.hero .meta span:last-child{text-shadow:0 1px 4px #002c5f}.hero .hint svg{display:none}
+.line{gap:10px}.line .date{font-size:11px}.line .dd{min-width:43px;font-size:11px}
+.metric .foot{font-size:11px;gap:5px}.metric .num span{font-size:12px}.metric strong{font-size:26px}.metric .square{height:25px;width:25px}.metric .title{font-size:12px}.metric{padding:14px 12px}
+.formgrid{grid-template-columns:minmax(0,1fr)}.formgrid.half{grid-template-columns:repeat(2,minmax(0,1fr))}
+.legend{gap:8px;font-size:11px}.cal>div{padding:5px 0}.day{text-align:center;padding:5px 0;min-height:57px;flex-direction:row;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:2px 0}.day b{flex-basis:100%}.day.today b{border-radius:0;background:transparent;color:var(--blue);font-weight:700}.day.today{background:var(--light)}.day .badge{display:inline-block;vertical-align:middle;width:6px;height:6px;font-size:0;margin:0 1px;color:transparent;background:#3281d9}.day .badge.orange{background:#ef953e}.day .badge.purple{background:#926ee6}.day .badge.green{background:#23ab7e}
+.day b{display:flex;margin:auto}.day small{display:none}.sheet{padding:18px}.sheet .cover{padding:28px 0}
+.seg button{padding:7px 9px;font-size:12px}.seg{max-width:100%}.btn{font-size:12px}.dbottom .saveState{font-size:11px}
+}
+@media(max-width:370px){.metric .square,.account{display:none}.hero h2{font-size:19px}.top h1{font-size:16px}.panel{padding:13px}.metric{padding:11px}.metric .num{gap:4px}.metric strong{font-size:23px}}
+@page{size:A4;margin:15mm 16mm 17mm}
+@media print{
+html,body{background:white!important;color:#122943!important;color-scheme:light!important}
+body>*:not(#printer){display:none!important}#printer{display:block}#printer .sheet{padding:0;border:0;box-shadow:none;max-width:none;font-size:10.5pt}
+.sheet .cover{min-height:250mm;display:flex;flex-direction:column;justify-content:center;break-after:page;margin:0}
+.cover h1{font-size:34pt}.sheet h2,.sheet h3,.sheet h4{break-after:avoid}.sheet article,.sheet img,.sheet .gallery,.sheet .moment{break-inside:avoid}
+.sheet p{orphans:3;widows:3}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<aside id="side"></aside><div id="shade" data-act="menu"></div>
+<div id="shell"><header class="top" id="top"></header><main id="main" tabindex="-1"></main></div>
+<div id="bottom"></div><div id="printer"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>이 파일을 자바스크립트가 허용된 일반 브라우저에서 열어 주세요.</noscript>
+<script>
+'use strict';
+// 정적 외곽 문서와 이 파일의 스타일·스크립트만 조립한다. 브라우저 확장과 개인 기록은 복사하지 않는다.
+const shellParts=/*기본 문서*/["\u003c!DOCTYPE html>\n\u003chtml lang=\"ko\">\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; frame-src blob:; object-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'\">\n\u003ctitle>학교생활 포트폴리오 · Campus Portfolio\u003c/title>\n\u003cstyle id=\"cpStyle\">","\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003caside id=\"side\">\u003c/aside>\u003cdiv id=\"shade\" data-act=\"menu\">\u003c/div>\n\u003cdiv id=\"shell\">\u003cheader class=\"top\" id=\"top\">\u003c/header>\u003cmain id=\"main\" tabindex=\"-1\">\u003c/main>\u003c/div>\n\u003cdiv id=\"bottom\">\u003c/div>\u003cdiv id=\"printer\">\u003c/div>\n\u003cdiv id=\"toast\" role=\"status\" aria-live=\"polite\">\u003c/div>\n\u003cnoscript>이 파일을 자바스크립트가 허용된 일반 브라우저에서 열어 주세요.\u003c/noscript>\n\u003cscript>","\u003c/script>\n\u003c/body>\u003c/html>\n"];
+const source=shellParts[0]+document.getElementById('cpStyle').textContent+shellParts[1]+document.currentScript.textContent+shellParts[2];
+const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>Array.from(p.querySelectorAll(s));
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const join=(a,sep=' · ')=>a.filter(x=>x!==''&&x!=null).map(esc).join(sep);
+const unique=a=>Array.from(new Set(a.filter(Boolean)));
+const id=()=>Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(36)).join('-');
+const clamp=(x,l=0,h=100)=>Math.max(l,Math.min(h,Number(x)||0));
+const pad=n=>String(n).padStart(2,'0'), iso=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-');
+const today=()=>iso(new Date()), date=s=>new Date(s+'T12:00:00'), shift=(s,n)=>{let d=date(s);d.setDate(d.getDate()+n);return iso(d)};
+const diff=(a,b=today())=>Math.round((date(a)-date(b))/86400000);
+const days=['일','월','화','수','목','금','토'], dow=s=>days[date(s).getDay()], monday=s=>shift(s,-((date(s).getDay()+6)%7));
+const short=s=>s?s.slice(5).replace('-','.'):'',pretty=s=>s?s.replaceAll('-','.'):'';
+const longDate=s=>date(s).toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+const size=b=>b>=1073741824?(b/1073741824).toFixed(2)+' GB':b>=1048576?(b/1048576).toFixed(1)+' MB':b>=1024?(b/1024).toFixed(1)+' KB':b+' B';
+const years=()=>new Date().getFullYear();
+// 인라인 선 아이콘
+const paths={
+  home:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  chart:'M3 3v18h18M7 16v-5m6 5V5m6 11V8',
+  book:'M12 6C9 4 5 4 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  folder:'M2 8V5q0-1 2-1h5l2 3h9q2 0 2 2v9q0 2-2 2H4q-2 0-2-2zM2 10h20',
+  cal:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M7 14h2m3 0h1m3 0h1M7 17h2m3 0h1',
+  clip:'M8 5H5v16h14V5h-3M9 3h6v4H9zM8 12h8m-8 4h5',
+  world:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+  team:'M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 20v-1q0-4 5-4h6q4 0 4 5M17 5q6 3 0 6m2 4q3 1 3 5',
+  cube:'M12 2 2.8 7v10l9.2 5 9.2-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9.2 5',
+  award:'M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0M8 15l-1 7 5-3 5 3-1-7M10 9l1.5 1.5L15 7',
+  case:'M4 7h16q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2ZM8 7V4h8v3M2 12q10 4 20 0M12 13v3',
+  gear:'M10 2h4l.7 2.5 2 .9L19 4l2.3 3.5-1.7 2 .3 1.1L22 11v3l-2.6.7-.8 2 1 2.2-3 2-1.9-1.5-1 .3L13 22h-3l-.8-2.6-2-.8-2 1-2-3 1.4-2L2 14v-4l2.5-.6.9-2.1L4 5l3-2 2 1.5zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+  side:'M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M9 4v16',
+  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',
+  bell:'M5 10a7 7 0 1 1 14 0q0 5 2 7H3q2-2 2-7M10 21h4M12 2V1',
+  moon:'M21 14A9.4 9.4 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z',
+  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+  cap:'M1 9 12 3l11 6-11 6zM6 12v5q6 5 12 0v-5M22 10v7',
+  trend:'M3 18l6-6 4 3 8-10M15 5h6v6',
+  layers:'M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5',
+  target:'M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 8-8m-3 3V3l3-2v3h3l-2 3z',
+  right:'M9 5l7 7-7 7',left:'M15 5l-7 7 7 7',down:'M5 9l7 7 7-7',up:'M5 15l7-7 7 7',
+  plus:'M5 12h14M12 5v14',x:'M5 5l14 14M5 19 19 5',check:'M4 12l5 6L20 6',
+  menu:'M3 5h18M3 12h18M3 19h18',
+  pencil:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4',
+  trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+  star:'M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1z',
+  pin:'M9 4l11 11M10 5l-4 6H3l10 10v-3l6-4M8 16l-6 6',
+  file:'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4',
+  download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+  upload:'M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5',
+  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+  undo:'M3 4v6h6M3 10a9 9 0 1 1 3 9',
+  print:'M6 8V3h12v5M6 17H2V9h20v8h-4M6 14h12v7H6z',
+  user:'M17 8a5 5 0 1 1-10 0 5 5 0 1 1 10 0M3 21q1-6 9-6t9 6',
+  copy:'M9 9h12v12H9zM5 15H3V3h12v2',list:'M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11'
+};
+
+function I(n){return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[n]+'"/></svg>'}
+const logo='<svg viewBox="0 0 44 43" aria-hidden="true"><path d="M1 14 22 3l21 11-21 11Z" fill="#0066cc"/><path d="M7 21v10l15 8V28zm30 0v10l-15 8V28z" fill="#003b7a"/><path d="M40 16v12" stroke="#0066cc" stroke-width="2.8"/><path d="m13 15 9-5 9 5-9 5Z" fill="white" opacity=".96"/></svg>';
+const face='<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#d5e7ff"/><path d="M3 43q1-13 17-13t17 13" fill="#123b6b"/><path d="m13 31 7 9 7-9" fill="#fff"/><path d="M16 26v6l4 3 4-3v-6" fill="#eab293"/><ellipse cx="20" cy="19" rx="9" ry="11" fill="#ffceac"/><path d="M10 20Q5 5 19 5q13-2 11 15l-6-8q-4 5-10 5l-2 5Z" fill="#16293e"/><path d="M16 20v1m8-1v1m-6 4q2 1 4 0" stroke="#503631" fill="none" stroke-linecap="round"/></svg>';
+// 3/4 투시로 그린 자작 포뮬러 차량과 도면 치수선
+function drawing(){
+  let lines=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  function tire(x,y,r,w){
+    return '<g transform="translate('+x+' '+y+') scale('+r/50+') rotate(-12)"><path fill="#084888" d="M0 -50l-'+w+' -10a39 50 0 0 0 0 100L0 50Z"/>'+
+    lines(5,i=>'<path opacity=".6" d="M'+(-i*w/5)+' '+(-50-i*2)+'a39 50 0 0 0 0 100"/>')+
+    '<ellipse rx="39" ry="50" fill="#084786"/><ellipse rx="36" ry="47"/><ellipse rx="28" ry="36"/><ellipse rx="25" ry="33"/><ellipse rx="22" ry="30" fill="#06386b"/><g transform="scale(.76 1)">'+lines(10,i=>'<path transform="rotate('+i*36+')" d="M-3-9 -6-28 -2-29 2-9Z"/>')+'<circle r="10"/><circle r="6"/><circle r="3"/></g></g>'
+  }
+  return '<svg class="blueprint" viewBox="0 0 710 220" preserveAspectRatio="xMaxYMid meet" fill="none" stroke="#8ecfff" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+
+  '<g opacity=".43" stroke-width=".8"><path d="M41 177 524 37M92 216 697 51M281 8 680 193M174 72 483 217M137 44H694M190 193H698M257 0v213M584 0v220M638 14v186M69 165 303 37M209 21h432M209 16v24M208 14v16m433-18v17M201 28l14-14m419 14 14-14M99 188l88 37M639 187l-43 12M99 157v36M399 5v202" /><path stroke-dasharray="7 6" d="M15 202 671 29M183 109h487M117 131l237 92M531 28l159 73"/>'+
+  lines(10,i=>'<path d="M'+(115+i*61)+' 39v10m-5-5h10m-10 149h10m-5-5v10"/>')+'</g>'+
+  '<g transform="translate(0 -1) scale(1 .90)" stroke="#aedfff" stroke-width="1.15">'+
+  '<path fill="#084783" d="m466 48 107-24 93 26-108 28-91-19zM467 48l91 19 106-25M483 39l1 31 51 18V53zM535 53l111-26 27 7-112 26Z"/><path d="m469 48 105-23m-81 30 65 16 110-28M504 60l17 44m13-34 12 31"/>'+
+  tire(487,84,39,38)+tire(230,123,44,41)+
+  '<path d="m201 126 162-34 83 40-148 39zM210 135l160-19 65-35 130 19M238 123l70 52-35-56 47 62 48-41" />'+
+  '<path fill="#05447e" d="M229 133 328 85l69-7 49-25 91 19 59 43-52 29-140 37-83-10Z"/>'+
+  '<path d="m337 88 57 14 40-34 57 13 29 32 54 5M360 110l41-9 59 36-72 32M303 93l64 72 31-65 71 43m-25-66-25 34 103 4 49-31m-61-13 9 37 26-9 28 18"/>'+
+  '<path fill="#063d70" d="M380 99q20-20 28-57 4-17 20-11l36 10q15 7 21 45l-12 13-20-49-34-9-15 54z"/>'+
+  '<path d="M392 100 414 42q4-12 12-8l32 10q10 4 19 46m-16-48 79 40m-65-12-44 44M412 42l-55 48M428 42l-9 56m-89 3q1-37 19-32l36 10q10 7 10 26M338 99q1-33 16-26l27 9q10 4 7 20"/>'+
+  '<path fill="#023669" d="m349 94 44-7 23-25 37 8-3 24-46 28Z"/><path d="m389 89 32-21 22 5-7 22-43 12m-19-22 12 17m-7-18-3 15"/>'+
+  '<path fill="#075294" d="m368 141 51-26 97-17 55 21-17 28-148 42-46-16Z"/><path d="m372 142 52 12 142-36m-142 36-18 35m6-34 3-7 105-27 18-13m-23-8-85 30-54 13M417 178l61-16 73-36m-134 57 134-43"/>'+
+  '<path fill="#06417b" d="m551 76 91-24 28-13-6 36-94 27-6 21-14-4z"/><path d="m555 79 108-32-5 22-94 28-4 17m18-33 83-26m-83 31 82-25M523 113l97 1-80 33m1-38 35 46-54-23m-1-16 76 24-81-5"/>'+
+  tire(613,132,50,40)+
+  '<path fill="#084d90" d="M134 170 308 93l57 11 29 27-11 17-201 52-53-13z"/>'+
+  '<path d="M134 170l54 15 206-54M309 94l-4 16 39 10 20-16m-20 16-156 65-6 15m6-15-23-16 140-59 39 10 39 28M165 169l-27 2m78-31 45 16m-16-29 41 19m-106 38 93-35M325 92l-4-22-20-3-5 7 15 4 6 17m68 24 16-6 8-8 11-1 4 6-14 5-12 1"/>'+
+  '<path fill="#063972" d="m79 170 57-20 17 8-13 20 51 17 55-11 49 18-72 27-141-38z"/><path d="m80 172 148 38 57-16m-198-9 136 36 71-22m-168-37-33 12 135 36m-44-16 42 8 33-10M88 175l51-17m-30 21 26-11m90 43-2 17m0-19 2-15 54-15 16 7-1 16M78 169l4-12 47-15 7 8"/>'+
+  '<path stroke-width="2" d="m238 168 88 23-46-39 92 25-10-34-41 49m-73-17 72 20-25-39 42 30 22-44"/>'+
+  tire(349,181,51,43)+
+  '<path d="m171 153 89-39m-91 42 84-36m240 30-29 11m12-2-28 10" /></g></svg>'
+}
+
+// 원본 자료는 한 번만 저장하고 과목, 활동, 일정은 고유 번호로 연결한다.
+const menus=['대시보드','학점 관리','수강 과목','강의자료실','일정 및 과제 관리','교과·비교과 활동','대외활동','동아리 활동','프로젝트','자격증 및 수상 경력','포트폴리오','설정 및 데이터 관리'];
+const icons=['home','chart','book','folder','cal','clip','world','team','cube','award','case','gear'];
+const names=['프로필','성적','과목','강의자료','일정','교과·비교과 활동','대외활동','동아리 활동','프로젝트','자격증·경력'];
+const termList=['1학기','여름 계절학기','2학기','겨울 계절학기'], grades=['A+','A0','A-','B+','B0','B-','C+','C0','C-','D+','D0','D-','F','P','NP'];
+const defaultCats={2:'전공필수 전공선택 교양필수 교양선택 일반선택',3:'교수자료 강의계획서 강의록 개인필기 핵심개념 공식정리 기출문제 기타',4:'과제 시험 발표 팀프로젝트 동아리 대외활동 기타',5:'교과 비교과',6:'대외활동 서포터즈 공모전 봉사 학회',7:'설계 제작 대회 회의 팀운영 교류 기타',8:'기계설계 해석 제작 연구 소프트웨어 캡스톤 기타',9:'자격증 수상 공모전 교육이수 인턴 아르바이트 현장실습 학부연구생 봉사활동 어학성적 기타경력'};
+const types=Object.keys(defaultCats).map(Number);
+
+function profile(){
+  return {name:'',school:'',dept:'',year:'',startY:'',endY:'',level:'',term:'',target:'',total:'',files:[]}
+}
+
+function blank(){
+  let cats={};for(let t of types)cats[t]=defaultCats[t].split(' ');
+  return {version:1,emptyStart:true,rev:'',p:profile(),cats,rows:[],drafts:{},recent:[],settings:{scale:'4.5',retake:'마지막 성적',digits:'반올림',points:{}},layout:null,backup:'',night:false}
+}
+const academic=(y,t)=>y+'년 '+t, term=r=>academic(r.year,r.term), termKey=r=>Number(r.year)*10+termList.indexOf(r.term);
+
+// 이전 버전에서 자동으로 표시되던 예시만 제외한다. 직접 저장한 기록과 작성 중인 내용은 보존한다.
+function initialState(saved){
+  if(!saved)return blank();
+  if(saved.emptyStart)return saved;
+  const s=structuredClone(saved);
+  if((s.p.sample===true||(!s.p.name&&!s.p.updated))&&!s.p.files.length)s.p=profile();
+  s.rows=s.rows.filter(r=>r.sample!==true||r.files.length);
+  const ids=new Set(s.rows.map(r=>r.id));
+  s.recent=s.recent.filter(k=>ids.has(k));
+  for(const r of Object.values(s.drafts))delete r.sample;
+  if(!s.p.name&&!s.rows.length&&!Object.keys(s.drafts).length)s.backup='';
+  s.emptyStart=true;
+  return s
+}
+
+// 사용자가 설정에서 직접 불러올 때만 가상의 예시를 만든다.
+function examples(s){
+  const y=years(),d=today(),p={...profile(),name:'예시 학생',school:'예시대학교',dept:'기계공학과',total:130,target:4,level:3,term:'2학기',year:y,startY:y-2,endY:y+2,job:'기계설계 엔지니어',skills:'SolidWorks, AutoCAD, Inventor',interests:'전기자동차, 모빌리티 기계',intro:'설계와 제작을 연결하는 기계공학도를 꿈꿉니다.',goal:'차량 설계와 구조 해석 경험을 쌓고 기계설계 분야에 도전하겠습니다.',sample:true};
+  if(!s.p.name||s.p.sample)s.p=p;
+  let n=0;
+  function add(t,name,cat,obj){
+    const r={id:id(),t,name,cat,files:[],sample:true,created:Date.now()-600000+n++,date:d,...obj};s.rows.push(r);return r.id
+  }
+  const titles=['공학수학','정역학','기계제도','재료역학','열역학','기계요소설계'];
+  const extra=[['일반물리학','대학수학','사고와 표현','영어회화','컴퓨팅 사고'],['일반화학','미적분학','공학 글쓰기','과학기술과 사회','기초설계'],['동역학','기계재료','미술의 이해','실용영어','창의설계'],['유체역학','수치해석','인간과 환경','한국사','재료실험'],['자동제어','전산제도','리더십','경제의 이해','기계공작법'],['기계진동','유한요소해석','과학과 윤리','기술경영','캡스톤디자인']];
+  const scores=[['B+','A0','B+','B0','B+','A0'],['A0','A0','B+','A0','B+','B+'],['B+','A0','B0','B+','A0','A0'],['A0','A+','A0','B+','B+','A0'],['A+','A0','B+','A0','A0','A0'],['A+','A0','A0','A0','A0','A0']];
+  let course,sim,cap;
+  titles.forEach((a,i)=>[a,...extra[i]].forEach((name,j)=>{
+    let k=add(2,name,['전공필수','전공필수','전공선택','교양필수','교양선택','전공선택'][j],{year:y-2+Math.floor(i/2),level:Math.floor(i/2)+1,term:i%2?'2학기':'1학기',credit:3,grade:scores[i][j],prof:['김현수','박준호','이정민','김유진','정지훈','윤서현'][j],room:'공대 '+(301+j)+'호',slots:i===5?[{day:j<3?dow(d):dow(shift(d,j-2)),from:['09:00','11:00','14:00','10:00','13:00','15:00'][j],to:['10:30','12:30','15:30','11:30','14:30','16:30'][j]}]:[],weightAttendance:10,weightHomework:20,weightMidterm:30,weightFinal:40,weightOther:0});
+    if(i===5){if(!j)course=k;if(j===2)sim=k;if(j===5)cap=k}
+  }));
+  add(3,'6장 축과 베어링 설계','강의록',{course,week:6,body:'베어링 수명과 등가 동하중을 정리한다.',concept:'동하중, 수명 계수',exam:'기말고사',star:true,understanding:80});
+  add(3,'경계조건과 메시 설정','개인필기',{course:sim,week:8,body:'하중 방향과 구속 조건을 먼저 검토한다.',reviewed:true,understanding:90});
+  add(3,'팀 설계 중간 검토','교수자료',{course:cap,week:9,body:'도면과 해석 모델의 치수를 비교한다.',understanding:70});
+  const club=add(7,'자작자동차 설계 회의','회의',{org:'예시 설계 동아리',role:'샤시 설계',date:shift(d,-5),body:'프레임 형상과 차량 패키징 검토',minutes:'설계 변경안을 검토하고 역할을 배분했다.',tags:'협업, 설계'});
+  add(5,'3D 프린팅 실습','비교과',{date:shift(d,-8),org:'공학교육혁신센터',body:'공차에 따른 조립성 비교',tags:'3D 프린팅'});
+  add(6,'대학생 자작자동차 교류회','대외활동',{date:shift(d,-21),org:'대학생 차량 설계 연구회',body:'팀별 차량 설계 사례 발표와 피드백'});
+  add(7,'서스펜션 배치 검토','설계',{org:'예시 설계 동아리',date:shift(d,-2),role:'설계',body:'차체 간섭과 장착점 위치 검토'});
+  const project=add(8,'Formula EV 프레임 설계','기계설계',{org:'예시 설계 동아리',course:cap,mode:'팀',role:'프레임 설계',date:shift(d,-42),end:shift(d,22),progress:75,tools:'SolidWorks',objective:'경량화와 비틀림 강성 확보',process:'차량 레이아웃을 검토하고 프레임과 용접 구조물을 모델링했다.',tags:'차량설계, CAD'});
+  add(8,'로봇 그리퍼 모델링','기계설계',{mode:'개인',progress:45,tools:'Inventor',date:shift(d,-20),end:shift(d,39),body:'그리퍼 조립 및 간섭 검토'});
+  add(9,'전산응용기계제도기능사','자격증',{date:shift(d,-200),org:'한국산업인력공단'});
+  add(9,'3D프린터운용기능사','자격증',{date:shift(d,-230),org:'한국산업인력공단'});
+  add(9,'공학설계 경진대회 우수상','수상',{date:shift(d,-58),org:'공과대학'});
+  add(9,'설계 실습','현장실습',{date:shift(d,-110),org:'기계설계팀',body:'부품 설계 및 시제품 조립 보조'});
+  [['기어 설계 보고서 제출','과제',1,course],['유한요소해석 중간고사','시험',3,sim],['팀 프로젝트 중간 발표','발표',5,cap],['프레임 설계 검토 회의','동아리',7,'']].forEach(([name,cat,day,course],i)=>add(4,name,cat,{course,date:shift(d,day),time:['23:59','10:00','14:00','18:30'][i],status:i?'예정':'진행 중',priority:i<2?'높음':'보통',ref:i===3?club:i===2?project:''}));
+  return s
+}
+// IndexedDB 트랜잭션은 기록과 첨부파일을 함께 확정한다. 다른 탭의 새 버전을 덮어쓰지 않는다.
+let db,S,queue=Promise.resolve(),busy=false,volatile=false;
+const urls=new Map(),pending=new Map();
+
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    const r=indexedDB.open('CampusPortfolio.local',1);
+    r.onupgradeneeded=()=>{r.result.createObjectStore('records');r.result.createObjectStore('files')};
+    r.onsuccess=()=>{db=r.result;db.onversionchange=()=>db.close();resolve()};r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('다른 창을 닫고 다시 열어 주세요.'))
+  })
+}
+
+function get(store,key){return new Promise((resolve,reject)=>{const r=db.transaction(store).objectStore(store).get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+const allFiles=s=>[...new Map([s.p,...s.rows,...Object.values(s.drafts)].flatMap(r=>r.files||[]).map(f=>[f.id,f])).values()];
+
+function transaction(next,blobs,replace){
+  return new Promise((resolve,reject)=>{
+    let err=null;
+    const tr=db.transaction(['records','files'],'readwrite'),rec=tr.objectStore('records'),bin=tr.objectStore('files'),r=rec.get('main');
+    tr.oncomplete=resolve;tr.onabort=()=>reject(err||tr.error||Error('저장 실패'));
+    r.onsuccess=()=>{try{
+      if((r.result?.rev||'')!==S.rev)throw Error('다른 창의 변경이 있습니다. 작성 내용을 복사한 뒤 새로고침해 주세요.');
+      const keep=new Set(allFiles(next).map(f=>f.id));
+      if(replace)bin.clear();else for(const f of allFiles(S))if(!keep.has(f.id))bin.delete(f.id);
+      for(const [k,b] of blobs)if(keep.has(k))bin.put(b,k);
+      rec.put(next,'main')
+    }catch(e){err=e;tr.abort()}}
+  })
+}
+
+function commit(change,blobs=new Map(),replace=false){
+  const job=queue.then(async()=>{
+    const next=structuredClone(S);
+    change(next);next.rev=id();
+    if(volatile)throw Error('저장소가 차단되어 있습니다. 파일을 내려받아 일반 브라우저에서 열어 주세요.');
+    await transaction(next,blobs,replace);
+    S=next;
+    let keep=new Set(allFiles(S).map(f=>f.id));
+    for(let [k,u] of urls)if(replace||!keep.has(k)){URL.revokeObjectURL(u);urls.delete(k)}
+  });
+  queue=job.catch(()=>{});return job
+}
+const active=()=>S.rows.filter(r=>!r.deleted), rows=t=>active().filter(r=>r.t===t), find=k=>S.rows.find(r=>r.id===k), live=k=>{const r=find(k);return r&&!r.deleted?r:null};
+const label=r=>join([live(r.course)?.name,live(r.ref)?.name,r.org])||esc(r.cat);
+const byDate=(a,b)=>(b.date||'').localeCompare(a.date||'')||b.created-a.created;
+const newest=(a,b)=>b.created-a.created;
+const isPic=f=>/\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name);
+
+function mime(f){const ex=f.name.split('.').pop().toLowerCase();return isPic(f)?'image/'+(ex==='jpg'?'jpeg':ex):ex==='pdf'?'application/pdf':'application/octet-stream'}
+
+async function blobOf(f){let b=pending.get(f.id)||await get('files',f.id);if(!b||b.size!==f.size)throw Error('첨부파일을 찾을 수 없습니다. 백업본을 확인해 주세요.');return b}
+
+async function urlFor(f){
+  if(!urls.has(f.id)){let b=await blobOf(f);if(!urls.has(f.id))urls.set(f.id,URL.createObjectURL(b.slice(0,b.size,mime(f))))}
+  return urls.get(f.id)
+}
+
+function photo(f,c='thumb'){return `<img alt="${esc(f.name)}" class="${c}" data-photo="${esc(f.id)}" data-act="preview" data-id="${esc(f.id)}" loading="lazy">`}
+
+async function paint(scope=document){
+  const files=new Map([...allFiles(S),...(edit?.r.files||[])].map(f=>[f.id,f]));
+  await Promise.all($$('img[data-photo]:not([src])',scope).map(async el=>{let f=files.get(el.dataset.photo);if(f)try{el.src=await urlFor(f)}catch{el.alt='파일 없음'}}))
+}
+
+function download(blob,name){
+  let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)
+}
+// 학점 계산. P는 취득 학점에만 적용하고 F는 평점 분모에 포함한다.
+function defaultPoints(scale){
+  const v=+scale===4.3?[4.3,4,3.7,3.3,3,2.7,2.3,2,1.7,1.3,1,.7,0]:[4.5,4,3.7,3.5,3,2.7,2.5,2,1.7,1.5,1,.7,0];
+  return Object.fromEntries(v.map((x,i)=>[grades[i],x]))
+}
+const points=()=>({...defaultPoints(S.settings.scale),...S.settings.points});
+const passed=r=>r.grade&&r.grade!=='F'&&r.grade!=='NP';
+
+function evaluated(list){
+  let groups=new Map(),map=new Map(list.map(r=>[r.id,r])),pt=points();
+  for(let r of list){
+    let k=r,seen=new Set();
+    while(k.original&&map.has(k.original)&&!seen.has(k.original)){seen.add(k.id);k=map.get(k.original)}
+    if(!groups.has(k.id))groups.set(k.id,[]);
+    groups.get(k.id).push(r)
+  }
+  const gpa=[],earned=[];
+  for(let a of groups.values()){
+    a=a.filter(r=>r.grade).sort((a,b)=>termKey(b)-termKey(a)||b.created-a.created);
+    if(S.settings.retake==='최고 성적')a.sort((a,b)=>(pt[b.grade]??(passed(b)?0:-1))-(pt[a.grade]??(passed(a)?0:-1))||Number(!!passed(b))-Number(!!passed(a)));
+    let use=S.settings.retake==='모든 성적'?a:a.slice(0,1);
+    gpa.push(...use.filter(r=>Object.hasOwn(pt,r.grade)));
+    let credit=use.find(passed);if(credit)earned.push(credit)
+  }
+  return {gpa,earned}
+}
+const sum=a=>a.reduce((s,r)=>s+Number(r.credit),0);
+
+function stats(list=rows(2),test=()=>true){
+  const e=evaluated(list),a=e.gpa.filter(test),pt=points(),weight=sum(a),total=a.reduce((s,r)=>s+pt[r.grade]*r.credit,0);
+  return {avg:weight?total/weight:null,total,weight,earned:sum(e.earned.filter(test)),applied:sum(list.filter(test)),count:list.filter(test).length}
+}
+const fmt=n=>n==null?'—':(S.settings.digits==='버림'?Math.floor(n*100+1e-7)/100:n).toFixed(2);
+const purpose=r=>S.categoryBase?.[r.t]?.find(x=>x[0]===r.cat)?.[1]||r.cat;
+// 프로필의 현재 학기를 비워 두면 마지막으로 등록된 수강 학기를 기준으로 표시한다.
+function currentSemester(){
+  if(S.p.year&&S.p.term)return S.p;
+  return rows(2).sort((a,b)=>termKey(b)-termKey(a))[0]||null
+}
+function semesterLabel(){let a=currentSemester();return a?term(a):'학기 미설정'}
+const current=r=>term(r)===semesterLabel(), major=r=>(r.area||purpose(r)).startsWith('전공'), general=r=>(r.area||purpose(r)).startsWith('교양');
+
+function series(list=rows(2)){
+  return unique([...list].sort((a,b)=>termKey(a)-termKey(b)).map(term)).map(t=>({name:t,avg:stats(list,r=>term(r)===t).avg})).filter(x=>x.avg!=null)
+}
+
+function goalInfo(st){
+  if(!S.p.total||!S.p.target){
+    return {left:S.p.total?Math.max(0,S.p.total-st.earned):null,rate:S.p.total?Math.round(st.earned/S.p.total*100):null,target:S.p.target&&st.avg!=null?Math.round(st.avg/S.p.target*100):null,need:'미설정'}
+  }
+  const left=Math.max(0,S.p.total-st.earned),goal=+S.p.target,need=left?(goal*(st.weight+left)-st.total)/left:null;
+  return {left,rate:Math.round(st.earned/S.p.total*100),target:Math.round((st.avg||0)/goal*100),need:need==null?(st.avg>=goal?'목표 달성':'추가 이수 필요'):need>S.settings.scale?'현재 잔여 학점으로 달성 불가':Math.max(0,Math.ceil((need-1e-9)*100)/100).toFixed(2)}
+}
+
+// 화면 조립 도구와 접근 가능한 모달
+let page=0,edit=null,F={},view='cards',tab='month',chosen=today(),range='day',toastTimer,simRows=[],chartObserver,calAnchor=chosen;
+const btn=(a,s,icon='',k='',c='btn')=>`<button type="button" class="${c}" data-act="${a}" data-id="${esc(k)}">${icon?I(icon):''}${s}</button>`;
+const ib=(a,n,title,k='',c='')=>`<button type="button" class="icon ${c}" title="${esc(title)}" aria-label="${esc(title)}" data-act="${a}" data-id="${esc(k)}">${I(n)}</button>`;
+const badge=(txt,c='')=>`<span class="badge ${c}">${esc(txt)}</span>`,square=(ic,c='')=>`<span class="square ${c}">${I(ic)}</span>`;
+const more=(p,s='전체 보기')=>btn('go',s+I('right'),'',p,'more');
+const bar=p=>`<div class="track"><div style="width:${clamp(p)}%"></div></div>`;
+const panel=(title,body,extra='',cl='')=>`<section class="panel ${cl}">${title?`<div class="head"><h2>${esc(title)}</h2>${extra}</div>`:''}${body}</section>`;
+const addBtn=(t,s=names[t]+' 추가')=>btn('add',s,'plus',t,'btn primary');
+const empty=(s='등록된 기록이 없습니다.',action='')=>`<div class="empty">${I('folder')}<span>${esc(s)}</span>${action}</div>`;
+const options=(arr,v,placeholder)=>[...(placeholder!==undefined?[['',placeholder]]:[]),...arr].map(a=>{let [k,n]=Array.isArray(a)?a:[a,a];return `<option value="${esc(k)}" ${String(k)===String(v??'')?'selected':''}>${esc(n)}</option>`}).join('');
+
+function seg(a,obj,v){return '<div class="seg">'+Object.entries(obj).map(([k,n])=>btn(a,n,'',k,v===k?'on':'')).join('')+'</div>'}
+const chips=s=>unique(String(s||'').split(/[,，#\n]/).map(x=>x.trim())).map(x=>btn('tag',esc('#'+x),'',x,'chip')).join(' ');
+const status=r=>r.status==='완료';
+
+function due(r){
+  const n=diff(r.date);return status(r)?badge('완료','green'):badge(n===0?'D-Day':n>0?'D-'+n:'D+'+(-n),n<0?'red':n<2?'orange':n<=4?'':'purple')
+}
+
+function showToast(msg,fail=false){
+  let el=$('#toast'),host=$$('dialog[open]').at(-1)||document.body;host.append(el);el.textContent=msg;el.className=fail?'error':'';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.textContent='',3600)
+}
+
+function fail(e){console.error(e);showToast(e.name==='QuotaExceededError'?'저장 공간이 부족합니다. 백업 후 불필요한 파일을 비워 주세요.':e.message||'작업에 실패했습니다. 다시 시도해 주세요.',true)}
+
+function modal(title,content,foot='',css=''){
+  const d=document.createElement('dialog');d.className=css;d.setAttribute('aria-label',title);
+  d.innerHTML=`<div class="dtop between"><h2>${esc(title)}</h2>${ib('close','x','닫기')}</div><div class="inside">${content}</div>${foot?'<div class="dbottom between wrap">'+foot+'</div>':''}`;
+  document.body.append(d);d.addEventListener('cancel',e=>{e.preventDefault();closeDialog(d).catch(fail)});
+  d.addEventListener('click',e=>{if(e.target===d){let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog(d).catch(fail)}});
+  d.showModal();paint(d);return d
+}
+
+function dismiss(d){if(!d)return;if($('#toast',d))document.body.append($('#toast'));d.close();d.remove()}
+
+async function closeDialog(d){
+  if(d===edit?.d){
+    if(edit.dirty)await saveDraft();await queue;if(!edit||edit.dirty)return;
+    clearTimeout(edit.timer);edit=null;pending.clear();if(page===11)render()
+  }
+  dismiss(d);
+  if(d?.dataset.resolve)d._done(false)
+}
+
+function confirmBox(title,msg,yes='확인',danger=false){
+  return new Promise(resolve=>{let d=modal(title,`<p class="pre">${esc(msg)}</p>`,btn('close','취소')+btn('agree',yes,'','',danger?'btn danger':'btn primary'),'smallwin');d.dataset.resolve='1';d._done=resolve})
+}
+
+function avatar(big=false){
+  let f=S.p.files[0];return f?`<img class="avatar ${big?'big':''}" alt="프로필 사진" data-photo="${esc(f.id)}">`:`<span class="avatar ${big?'big':''}">${S.p.sample?face:I('user')}</span>`
+}
+
+function header(){
+  let side=$('#side'),scroll=side.querySelector('nav')?.scrollTop||0;
+  const nav=t=>`<button class="nav ${page===t?'active':''}" data-act="go" data-id="${t}" title="${menus[t]}" ${page===t?'aria-current="page"':''}>${I(icons[t])}<span>${menus[t]}</span></button>`;
+  side.innerHTML=`<button class="brand" data-act="go" data-id="0">${logo}<span><b>학교생활 포트폴리오</b><small>Campus Portfolio</small></span></button><nav>${menus.slice(0,11).map((_,i)=>({1:'<span class="group">학업 관리</span>',5:'<span class="group">활동 및 경험</span>',10:'<span class="group">내 포트폴리오</span>'}[i]||'')+nav(i)).join('')}</nav><footer>${nav(11)}</footer>`;
+  $('nav',side).scrollTop=scroll;
+  const dot=rows(4).some(r=>!status(r)&&diff(r.date)<=3)||backupDue();
+  $('#top').innerHTML=ib('menu',innerWidth>1000?'side':'menu','메뉴 접기 또는 펼치기')+`<h1>${menus[page]}</h1><div class="grow"></div><button class="search" data-act="search" aria-label="통합 검색">${I('search')}<span>통합 검색</span><kbd>Ctrl K</kbd></button>`+ib('night',S.night?'sun':'moon',S.night?'라이트 모드':'다크 모드')+ib('notice','bell','알림').replace('</button>',(dot?'<i class="dot"></i>':'')+'</button>')+`<i class="vline"></i><button class="account" data-act="account">${avatar()}<span>${esc(S.p.name||'내 프로필')}</span>${I('down')}</button>`;
+  $('#bottom').innerHTML=[[0,'홈'],[2,'과목'],[-1,'추가'],[4,'일정'],[10,'포트폴리오']].map(([i,s])=>btn(i<0?'quick':'go',i<0?'<span class="square" aria-label="빠른 기록">'+I('plus')+'</span>':I(icons[i])+s,'',i,i===page?'on':'')).join('');
+  document.documentElement.classList.toggle('night',S.night);
+}
+
+function navigate(p){
+  for(const d of $$('dialog'))dismiss(d);document.body.classList.remove('opened');page=+p;F={};view='cards';tab='month';chosen=calAnchor=today();range='day';render();window.scrollTo(0,0);$('#main').focus({preventScroll:true})
+}
+
+function render(){
+  header();chartObserver?.disconnect();
+  $('#main').innerHTML='<div class="stack">'+(volatile?'<div class="note alert">현재 미리보기에서는 저장이 차단되어 있습니다. HTML 파일을 내려받아 브라우저로 열어 주세요.</div>':'')+([dashboard,gradePage,catalog,catalog,schedule,catalog,catalog,catalog,catalog,catalog,portfolio,settings][page]())+'</div>';
+  afterRender()
+}
+
+function afterRender(){
+  paint();if($('.chart')){chartObserver?.disconnect();chartObserver=new ResizeObserver(()=>drawCharts());$$('.chart').forEach(e=>chartObserver.observe(e));drawCharts()}
+  if($('#storage'))storageInfo();
+}
+
+function metric(title,num,unit,ic,color,foot){
+  return `<button class="metric" data-act="go" data-id="1"><span class="title">${title}</span>${square(ic,color)}<span class="num"><strong>${num}</strong><span>${unit}</span></span><span class="foot">${foot}</span></button>`
+}
+
+function sampleNotice(){
+  return S.p.sample||active().some(r=>r.sample)?`<div class="note between wrap"><span>예시 데이터가 포함되어 있습니다. 실제 성적을 관리하거나 인쇄하기 전에 예시를 지워 주세요.</span>${btn('sampleOff','예시만 삭제','trash','','btn sm')}</div>`:''
+}
+
+function metrics(){
+  let s=stats(),g=goalInfo(s),p=S.p,sc='/ '+S.settings.scale,cur=stats(rows(2),current),prior=series(rows(2).filter(r=>termKey(r)<termKey(currentSemester()||p))).at(-1),maj=stats(rows(2),major),delta=cur.avg!=null&&prior?cur.avg-prior.avg:null;
+  return '<div class="stats">'+metric('누적 평균 평점',fmt(s.avg),sc,'cap','',!p.target?'목표 평점 미설정':`목표 ${Number(p.target).toFixed(2)} <span class="blue">·</span> <span class="blue">달성률 ${g.target}%</span>`)+
+  metric('이번 학기 평점',fmt(cur.avg),sc,'trend','green',delta!=null?`<span class="${delta<0?'soon':'good'}">${delta>0?'▲':delta<0?'▼':'–'} ${Math.abs(delta).toFixed(2)}</span> 지난 학기 대비`:`이번 학기 신청 ${cur.applied}학점`)+
+  metric('전공 평균 평점',fmt(maj.avg),sc,'book','purple','전공 취득 '+maj.earned+'학점')+
+  metric('총 취득 학점',s.earned,p.total?'/ '+Number(p.total)+'학점':'학점','layers','orange',!p.total?'졸업 학점 미설정':bar(g.rate)+`<strong>${g.rate}%</strong>`)+'</div>'
+}
+
+function chart(){
+  let a=series();
+  return panel('학기별 성적 변화',a.length?'<div class="chart" role="img" aria-label="'+esc(a.map(x=>x.name+' '+fmt(x.avg)).join(', '))+'"></div>':empty('성적을 등록하면 학기별 평점이 표시됩니다.',addBtn(2)),`<div class="row legend"><span><i></i>평균 평점</span>${S.p.target?'<span><i class="dash"></i>목표 평점</span>':''}</div>`)
+}
+
+function drawCharts(){
+  for(let box of $$('.chart')){
+    let a=series(),w=box.clientWidth,h=box.clientHeight;if(!w||!a.length)continue;
+    let max=+S.settings.scale,min=Math.max(0,Math.min(3,Math.floor(Math.min(...a.map(x=>x.avg),+S.p.target||max)*2)/2-.5)),target=Number(S.p.target);
+    let X=i=>a.length===1?w/2:37+i*(w-65)/(a.length-1),Y=v=>17+(max-v)*(h-53)/(max-min),bottom=Y(min);
+    let line='',grid='',dots='',stride=Math.max(1,Math.ceil(a.length*59/(w-45)));
+    const count=max===4.5&&max-min<=2?Math.round((max-min)*2):5;
+    for(let i=0;i<=count;i++){let val=max-(max-min)*i/count,y=Y(val);grid+=`<path d="M34 ${y}H${w-17}" stroke="var(--border)" stroke-dasharray="4 4"/><text x="0" y="${y+4}">${val.toFixed(1)}</text>`}
+    a.forEach((o,i)=>{
+      let x=X(i),y=Y(o.avg),x0=X(i-1),y0=i?Y(a[i-1].avg):0;
+      line+=i?` C${x0+(x-x0)*.36} ${y0} ${x-(x-x0)*.36} ${y} ${x} ${y}`:`M${x} ${y}`;
+      let tick=(a.length-1-i)%stride===0;
+      dots+=`<circle cx="${x}" cy="${y}" r="${a.length>15?3:4.6}" fill="var(--white)" stroke="#0875e4" stroke-width="2.6"><title>${esc(o.name)} · ${fmt(o.avg)}</title></circle>`;
+      if(tick)dots+=`<text class="val" x="${x}" y="${y-13}" text-anchor="middle">${fmt(o.avg)}</text><text x="${x}" y="${h-8}" text-anchor="middle">${esc(o.name.replace('년 ','-').replace(' 계절학기','').replace('학기',''))}</text>`
+    });
+    box.innerHTML=`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#087aff" stop-opacity=".2"/><stop offset="1" stop-color="#087aff" stop-opacity=".01"/></linearGradient></defs>${grid}<path d="${line} L${X(a.length-1)} ${bottom}H${X(0)}Z" fill="url(#area)"/>${target?`<path d="M34 ${Y(target)}H${w-17}" stroke="#e6a13a" stroke-width="1.5" stroke-dasharray="6 5"/>`:''}<path d="${line}" fill="none" stroke="#0875e4" stroke-width="3.1"/>${dots}</svg>`
+  }
+}
+
+function taskLine(r){
+  return `<div class="line ${status(r)?'done':''}">${due(r).replace('badge ','badge dd ')}<button class="grow" data-act="detail" data-id="${esc(r.id)}"><b class="cut">${esc(r.name)}</b><small class="cut">${label(r)} · ${esc(r.cat)}${page===4?' · '+esc(r.status)+' · 중요도 '+esc(r.priority):''}</small></button><span class="date">${short(r.date)}${r.time?' '+esc(r.time):''}</span><input type="checkbox" aria-label="${esc(r.name)} 완료" data-toggle="${esc(r.id)}" ${status(r)?'checked':''}></div>`
+}
+
+function itemLine(r){
+  let pr=r.t===8;
+  return `<div class="line">${square(icons[r.t],r.t===8?'':r.t===3?'purple':r.t===9?'orange':'green')}<button class="grow" data-act="detail" data-id="${esc(r.id)}"><b class="cut">${esc(r.name)}</b><small class="cut">${join([live(r.course)?.name,r.org,r.t===3&&r.week?r.week+'주차':'',r.cat])}</small>${pr?'<div style="margin-top:9px">'+bar(r.progress)+'</div>':''}</button>${pr?badge(+r.progress+'%'):`<span class="date">${short(r.date)}</span>`}</div>`
+}
+
+function classesOn(s,all=false){
+  return rows(2).filter(r=>current(r)).flatMap(r=>(r.slots||[]).filter(l=>all||l.day===dow(s)).map(l=>({...l,r}))).sort((a,b)=>a.from.localeCompare(b.from))
+}
+
+function classLine(l){
+  return `<div class="line"><div><b>${esc(l.from)}</b><small>${esc(l.to)}</small></div><button class="grow type" data-act="detail" data-id="${esc(l.r.id)}"><b class="cut">${esc(l.r.name)}</b><small class="cut">${join([l.r.room,l.r.prof])}</small></button>${I('right')}</div>`
+}
+const taskSort=(a,b)=>Number(status(a))-Number(status(b))||Number(!!b.pinned)-Number(!!a.pinned)||a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||'');
+
+function dashboard(){
+  let p=S.p,tasks=rows(4).filter(r=>!status(r)).sort(taskSort),todayList=classesOn(today()),aw=rows(9),personal=active().some(r=>!r.sample)||p.name&&!p.sample;
+  let hero=`<section class="hero">${drawing()}<div class="heroText"><h2>${p.name?'안녕하세요, '+esc(p.name)+'님!':'학교생활 포트폴리오'}</h2><div class="wrap meta">${!p.name?'내 프로필을 등록하고 첫 기록을 남겨 보세요.':''}${[p.school,p.dept,[p.level?p.level+'학년':'',p.term].filter(Boolean).join(' ')].filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('<em></em>')}</div><div class="tools">${btn('quick','빠른 기록 '+I('down'),'plus','','btn')}${(p.sample||S.rows.some(r=>r.sample))?btn('sampleOff','예시 데이터 지우기'+I('right'),'','','hint'):btn('profile',p.name?'프로필 수정':'내 프로필 등록','pencil','','hint')}</div></div></section>`;
+  return hero+(personal&&backupDue()?`<div class="note between wrap"><span>기록은 이 브라우저에만 저장됩니다. 정기적으로 파일에 백업해 주세요.</span>${btn('backup','전체 백업','download','','btn sm')}</div>`:'')+metrics()+
+  '<div class="duo">'+chart()+panel('다가오는 과제 및 일정','<div>'+ (tasks.slice(0,4).map(taskLine).join('')||empty('남은 일정이 없습니다.',addBtn(4)))+'</div>',more(4))+'</div>'+
+  '<div class="duo">'+panel('오늘의 수업','<div>'+(todayList.map(classLine).join('')||empty('오늘은 등록된 수업이 없습니다.',more(2,'수강 과목 보기')))+'</div>',`<span class="sub small">${longDate(today())}</span>`)+
+  panel('진행 중인 프로젝트','<div>'+(rows(8).filter(r=>r.progress<100).sort(newest).slice(0,3).map(itemLine).join('')||empty('진행 중인 프로젝트가 없습니다.',addBtn(8)))+'</div>',more(8))+'</div>'+
+  '<div class="three">'+panel('최근 강의자료','<div>'+(rows(3).sort(newest).slice(0,3).map(itemLine).join('')||empty('자료를 등록해 보세요.',addBtn(3)))+'</div>',more(3))+
+  panel('최근 활동 기록','<div>'+(active().filter(r=>r.t>=5&&r.t<=7).sort(newest).slice(0,3).map(itemLine).join('')||empty('첫 활동을 기록해 보세요.',addBtn(5)))+'</div>',ib('quick','plus','활동 추가'))+
+  panel('자격증 및 수상',`<div class="wrap mb">${badge('자격증 '+aw.filter(r=>purpose(r)==='자격증').length+'개')}${badge('수상 '+aw.filter(r=>purpose(r)==='수상').length+'건','orange')}</div><div>${aw.filter(r=>['자격증','수상'].includes(purpose(r))).sort(byDate).slice(0,2).map(itemLine).join('')||empty('증빙자료를 추가해 보세요.',addBtn(9))}</div>`,more(9))+'</div>'
+}
+
+// 평가 항목별로 비율과 방법을 분리한다. 기존 서술형 assessment는 메모로 유지한다.
+const gradingParts=[
+  ['Attendance','출석','#0066cc','출석 확인'],
+  ['Homework','과제','#009e88','보고서, 실습'],
+  ['Midterm','중간고사','#695bc6','필기시험'],
+  ['Final','기말고사','#348edb','필기시험'],
+  ['Other','기타','#d88527','발표, 퀴즈 등']
+];
+const gradingFields=gradingParts.flatMap(([key,label])=>[
+  'weight'+key+' '+label+'_비율(%) weight',
+  'method'+key+' '+label+'_평가_방법 method'
+]);
+const hasValue=v=>v!=null&&v!=='';
+function gradingTotal(record){
+  // 0.01%를 한 단위로 계산하여 소수점 반올림 오차를 피한다.
+  const amounts=gradingParts.map(([key])=>Math.round(100*Number(record['weight'+key]||0)));
+  const total=amounts.reduce((a,b)=>a+b,0);
+  const invalid=amounts.some(n=>!Number.isFinite(n)||n<0||n>10000);
+  const message=invalid?'각 비율은 0~100%로 입력하세요.':total>10000?(total-10000)/100+'% 초과':total===10000?'100% 배분 완료':(10000-total)/100+'% 남음';
+  const style=invalid||total>10000?'bad':total===10000?'good':'sub';
+  return `<div class="between"><b>합계 ${invalid?'—':total/100+'%'}</b><span class="${style}">${message}</span></div>
+    <div class="ratioBar" aria-hidden="true">${invalid?'':amounts.map((v,i)=>`<i style="--tone:${gradingParts[i][2]};width:${v/100}%"></i>`).join('')}</div>`
+}
+function gradingBox(record,editable){
+  const present=gradingParts.filter(([key])=>editable||hasValue(record['weight'+key])||record['method'+key]);
+  if(!present.length&&!record.assessment)return '';
+  const rows=present.map(([key,label,color,hint])=>{
+    const weight=record['weight'+key]??'',method=record['method'+key]??'';
+    return `<div class="rubricRow"><span class="rubricName"><i style="--tone:${color}"></i>${label}</span>
+      ${editable?`<div class="weightBox"><input name="weight${key}" aria-label="${label} 비율 (%)" data-weight type="number" inputmode="decimal" min="0" max="100" step="0.01" value="${esc(weight)}" placeholder="—"><span>%</span></div>
+        <input name="method${key}" aria-label="${label} 평가 방법" type="text" maxlength="500" value="${esc(method)}" placeholder="${hint}">`:
+        `<span class="weightText">${hasValue(weight)?esc(weight)+'%':'—'}</span><span class="methodText">${esc(method||'—')}</span>`}</div>`
+  }).join('');
+  const memo=editable?`<details ${record.assessment?'open':''}><summary>평가 메모 (선택)</summary><textarea name="assessment" aria-label="평가 메모" placeholder="공통 평가 기준이나 유의 사항을 입력하세요.">${esc(record.assessment)}</textarea></details>`:
+      record.assessment?`<div class="rubricFoot"><b>평가 메모</b><p class="pre">${esc(record.assessment)}</p></div>`:'';
+  return `<div class="rubric full">${present.length?`<div class="rubricRow rubricHead"><span>항목</span><span>반영 비율</span><span>평가 방법${editable?' (선택)':''}</span></div>${rows}`:''}
+    ${editable||present.some(([key])=>hasValue(record['weight'+key]))?`<div class="rubricFoot" ${editable?'id="gradingTotal" role="status" aria-live="polite"':''}>${gradingTotal(record)}</div>`:''}
+    ${memo}</div>`
+}
+function updateGrading(form){
+  const inputs=$$('input[data-weight]',form),output=$('#gradingTotal',form);
+  if(!output)return;
+  const record={};let total=0,last=null,invalid=false;
+  for(const input of inputs){
+    input.setCustomValidity('');
+    if(!input.validity.valid)invalid=true;
+    record[input.name]=input.value;
+    if(input.value!==''){total+=Math.round(input.valueAsNumber*100);if(input.valueAsNumber>0)last=input}
+  }
+  if(!invalid&&total>10000&&last)last.setCustomValidity('반영 비율이 합계 100%를 넘었습니다. 각 항목의 비율을 확인해 주세요.');
+  output.innerHTML=invalid?'<span class="bad">0~100% 범위에서 소수 둘째 자리까지 입력해 주세요.</span>':gradingTotal(record)
+}
+
+// 입력 항목 정의. 별표는 필수, 물결표는 긴 글, 두 개의 대시는 큰 제목이다.
+function schema(r){
+  const t=r.t,period=['date 시작일* date','end 종료일 date'],org='org 단체명',course='course 관련_과목 course',body='body 주요_내용 ~',tags='tags 관련_역량·태그 text  쉼표로_구분',reflection=['lessons 배운_점 ~','review 느낀_점과_후기 ~','improve 향후_개선점 ~'];
+  let list={
+    0:['-- 기본 정보','name 이름*','school 대학교','dept 학과·전공','student 학번','startY 입학_연도 year','endY 졸업_예정_연도 year','year 현재_수강_연도 year','level 현재_학년 level','term 현재_학기 term','total 졸업_필요_학점 total','target 목표_평점 target','-- 진로와 자기소개','job 희망_직무','interests 관심_분야','intro 자기소개 ~','skills 보유_기술과_사용_프로그램 ~','goal 향후_목표와_진로_계획 ~'],
+    2:['-- 수강 정보','name 과목명*','prof 담당_교수','year 수강_연도* year','level 학년* level','term 학기* term','cat 이수_구분* cat','credit 학점* credit','grade 취득_성적 grade','area 평점_분류 area','original 재수강_원과목 original','memo 비고 ~','-- 강의 정보','room 강의실','contact 교수님_연락처 tel','email 교수님_이메일 email','book 교재_정보','slots 강의_요일과_시간 slots','-- 평가 방법과 비율',...gradingFields,'assessment 평가_메모 assessmentMemo','-- 출석 및 점수','attendance 출석_기록 ~','mid 중간고사_점수','final 기말고사_점수','work 과제_점수','talk 발표_점수','note 개인_메모 ~','review 수강_후기 ~'],
+    3:['name 자료명*','course 과목* course','cat 자료_분류* cat','week 강의_주차 week','date 등록일* date','exam 시험_범위','body 강의내용·필기 ~','concept 핵심_개념과_공식 ~','understanding 이해도(%) percent','reviewed 복습_완료 check'],
+    4:['name 일정명*','cat 유형* cat','date 일정일·마감일* date','time 시간 time','priority 중요도 priority','status 진행_상태 status',course,'ref 관련_활동·프로젝트 ref',body],
+    5:['name 활동명*','cat 분류* cat','org 주관_기관',course,...period,'place 활동_장소','role 담당_역할','objective 참여_목적 ~',body,'result 활동_결과 ~','issue 어려웠던_점 ~','solution 문제_해결_과정 ~',...reflection],
+    6:['name 활동명*','cat 분류* cat',org,'role 직책과_담당_업무',...period,'people 참여_인원 count',course,body,'minutes 회의록 ~','contribution 개인_기여도 ~','result 주요_성과 ~',...reflection],
+    8:['-- 프로젝트 정보','name 프로젝트명*','cat 프로젝트_유형* cat','mode 참여_구분 mode','org 소속_단체·동아리',...period,course,'role 담당_역할','progress 진행률(%)* percent','link 관련_링크 url','tools 사용_프로그램','tech 사용_기술','-- 설계와 제작','objective 목표 ~','requirements 설계_요구사항 ~','process 설계_및_제작_과정 ~','analysis 해석_결과 ~','issue 발생한_문제 ~','solution 문제_해결_과정 ~','changes 설계_변경_이력 ~','output 최종_결과물 ~','result 프로젝트_성과 ~','contribution 개인_기여도 ~','lessons 배운_점 ~','improve 개선점 ~'],
+    9:['name 명칭*','cat 분류* cat','org 기관','date 시작일·기록일* date','end 종료일 date','acquired 취득일 date','role 역할·성적',body]
+  };
+  list[7]=list[6].map(x=>x===org?'org 동아리명*':x);
+  return [...list[t],...(t?[tags,'star 즐겨찾기 check','pinned 상단_고정 check']:[])].map(str=>{
+    if(str.startsWith('--'))return {header:str.slice(3)};
+    const [k,label,type='text']=str.split(' ');
+    return {k,label:label.replaceAll('_',' ').replace('*',''),type,req:label.includes('*')}
+  })
+}
+
+function defaults(t,seed={}){
+  const p=S.p,c=rows(2).filter(current)[0]||rows(2)[0];
+  return {id:id(),t,files:[],name:'',cat:S.cats[t][0],date:t===4&&page===4?chosen:today(),created:Date.now(),...(t===2?{year:p.year,term:p.term,level:p.level,slots:[],credit:'',grade:''}:t===3?{course:c?.id||'',understanding:0}:t===4?{priority:'보통',status:'예정'}:t===8?{progress:0,mode:'개인'}:{}),...seed}
+}
+const fieldWrap=(label,control,req=false,full=false)=>`<label class="field ${full?'full':''}"><span>${esc(label)}${req?' <span class="bad">*</span>':''}</span>${control}</label>`;
+
+function inputField(f,r){
+  if(f.type==='weight')return f.k==='weightAttendance'?gradingBox(r,true):'';
+  if(f.type==='method'||f.type==='assessmentMemo')return '';
+  if(f.header)return `<h3 class="full">${esc(f.header)}</h3>`;
+  let {k,label,type,req}=f,v=r[k]??'',a=`name="${k}" ${req?'required':''}`,num={year:[1900,2200,1],credit:[.5,6,.5],week:[1,60,1],total:[.5,1000,.5],target:[.01,S.settings.scale,.01],percent:[0,100,1],count:[1,10000000,1]};
+  let sels={level:Array.from({length:10},(_,i)=>[i+1,i+1+'학년']),term:termList,cat:unique([...(S.cats[r.t]||[]),r.cat]),grade:grades,priority:['낮음','보통','높음'],status:['예정','진행 중','완료'],mode:['개인','팀'],area:['전공','교양','기타']};
+  if(type==='course'||type==='original'||type==='ref'){
+    sels[type]=active().filter(x=>x.id!==r.id&&(type==='ref'?x.t>=5:x.t===2)).sort((a,b)=>termKey(b)-termKey(a)||newest(a,b)).map(x=>[x.id,x.name+' · '+(x.t===2?term(x):x.org||x.cat)]);
+    if(type==='original')sels[type].unshift(['unlinked','재수강 · 원기록 없음']);
+    if(v&&v!=='unlinked'&&!live(v))sels[type].push([v,'연결된 기록 없음'])
+  }
+  if(type==='check')return `<label class="check"><input type="checkbox" name="${k}" ${v?'checked':''}>${esc(label)}</label>`;
+  if(type==='slots')return `<div class="full stack tight"><div class="between"><span class="label">강의 요일 및 시간</span>${btn('slot','수업 시간 추가','plus','','btn sm')}</div><div class="stack tight" id="slots">${(v||[]).map(slotHtml).join('')}</div></div>`;
+  let place={org:'같은 단체명으로 묶입니다',tags:'쉼표로 구분',link:'https://',credit:'0.5~6',exam:'예) 중간고사 1~5장',tools:'SolidWorks, Inventor, AutoCAD',changes:'날짜 · 변경 사유 · 변경 전후',attendance:'날짜별 출석, 지각, 결석 등'};
+  let attrs=`${a} placeholder="${place[k]||''}"`,c;
+  if(type==='~')c=`<textarea ${attrs}>${esc(v)}</textarea>`;
+  else if(sels[type])c=`<select ${a}>${options(sels[type],v,({level:'학년 선택',term:'학기 선택',grade:'미입력',course:'과목 선택',ref:'연결 안 함',original:'재수강 아님',area:'이수 구분 기준'})[type])}</select>`;
+  else c=`<input ${attrs} type="${num[type]?'number':type}" value="${esc(v)}" ${num[type]?`min="${num[type][0]}" max="${num[type][1]}" step="${num[type][2]}"`:'maxlength="500"'} ${k==='org'?'list="orgList"':''}>`;
+  return fieldWrap(label,c,req,type==='~'||k==='tags')
+}
+
+function slotHtml(l={day:'월',from:'09:00',to:'10:30'}){
+  return `<div class="wrap slot"><select aria-label="요일">${options(days,l.day)}</select><input class="grow" type="time" required value="${esc(l.from)}" aria-label="시작 시간"><input class="grow" type="time" required value="${esc(l.to)}" aria-label="종료 시간">${ib('unslot','x','시간 삭제')}</div>`
+}
+
+async function startEdit(t,existing=null,seed={}){
+  if(t===3&&!rows(2).length){
+    if(await confirmBox('수강 과목이 필요합니다','강의자료를 보관할 과목을 먼저 등록해 주세요.','과목 등록'))return startEdit(2);return
+  }
+  let key=t===0?'profile':existing?.id||'new'+t,draft=S.drafts[key],r=structuredClone(existing||(t===0?S.p:defaults(t,seed)));
+  if(draft&&seed!==draft){
+    if(await confirmBox('작성 중인 '+names[t],'저장된 임시 기록을 이어서 작성할까요? 취소하면 기존 임시 기록은 새로 작성하기 전까지 유지됩니다.','이어 쓰기'))r=structuredClone(draft)
+  }
+  if(seed===draft&&draft)r=structuredClone(draft);
+  if(!t)r.t=0;
+  if(t===2&&r.retake&&!r.original)r.original='unlinked';
+  let label=t===0?'내 프로필':names[t]+(existing?' 수정':' 추가');
+  let d=modal(label,`<form id="editor"><div class="formgrid">${schema(r).map(f=>inputField(f,r)).join('')}
+  <datalist id="orgList">${options(unique(active().filter(x=>x.t>=5).map(x=>x.org)))}</datalist>
+  <h3 class="full">${!t?'프로필 사진':t===2?'강의계획서 및 첨부자료':t===8?'도면·모델링 이미지 및 관련 파일':t===9?'증빙자료 및 사진':'사진 및 첨부파일'}</h3>
+  <div class="full"><label class="drop">${I('upload')}${!t?'사진 선택':'파일을 끌어 놓거나 눌러서 선택'}<small>${!t?'JPG, PNG, WEBP':'여러 파일과 사진을 한 번에 추가할 수 있습니다.'}</small><input type="file" ${t?'multiple':'accept="image/png,image/jpeg,image/webp"'} id="picker"></label><label class="btn sm camera mt">${I('plus')}사진 촬영<input class="cameraPicker" id="camera" type="file" accept="image/*" capture="${t?'environment':'user'}"></label><div id="fileList"></div></div>
+  </div><input type="submit" hidden></form>`,
+  `<span class="saveState sub small">작성 중 자동 저장</span><div class="tools">${btn('discard','작성 취소')}${btn('save','저장','check','','btn primary')}</div>`);
+  edit={d,key,r,dirty:false,timer:null,isNew:!existing&&t!==0};
+  const form=$('#editor',d),drop=$('.drop',d);
+  if(t===2)updateGrading(form);
+  form.onsubmit=e=>{e.preventDefault();run(saveEdit)};
+  form.addEventListener('input',e=>{e.target.setCustomValidity?.('');if(e.target.hasAttribute('data-weight'))updateGrading(form);queueDraft()});
+  form.addEventListener('change',e=>{if(['picker','camera'].includes(e.target.id)){attach([...e.target.files]);e.target.value=''}else queueDraft()});
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');attach([...e.dataTransfer.files])};
+  refreshFiles();
+}
+
+function readForm(){
+  let {r,d}=edit,form=$('#editor',d);
+  for(let f of schema(r)){
+    if(!f.k)continue;
+    let el=form.elements.namedItem(f.k);
+    if(f.type==='slots')r.slots=$$('.slot',d).map(x=>({day:$('select',x).value,from:$$('input',x)[0].value,to:$$('input',x)[1].value}));
+    else if(el)r[f.k]=el.type==='checkbox'?el.checked:el.value!==''&&el.type==='number'?Number(el.value):el.value
+  }
+  return structuredClone(r)
+}
+
+function queueDraft(){
+  if(!edit)return;edit.dirty=true;clearTimeout(edit.timer);$('.saveState',edit.d).textContent='저장 중…';edit.timer=setTimeout(()=>saveDraft().catch(fail),350)
+}
+
+async function saveDraft(){
+  if(!edit||!edit.dirty)return;
+  let e=edit;clearTimeout(e.timer);let snap=readForm(),files=new Map(pending);
+  e.dirty=false;
+  try{await commit(s=>s.drafts[e.key]=snap,files);if(e===edit&&!e.dirty)$('.saveState',e.d).textContent='임시 저장 완료'}
+  catch(err){e.dirty=true;$('.saveState',e.d).textContent='저장 실패';throw err}
+}
+
+function attach(files){
+  if(!files.length)return;
+  let r=edit.r;
+  if(!r.t){if(files.length!==1||!isPic(files[0]))return showToast('사진 한 장을 선택해 주세요.',true);r.files=[]}
+  for(let f of files){let k=id();pending.set(k,f);r.files.push({id:k,name:f.name,size:f.size,date:today()})}
+  queueDraft();refreshFiles()
+}
+
+function refreshFiles(){$('#fileList').innerHTML=edit.r.files.map(f=>fileRow(f,true)).join('');paint(edit.d)}
+
+function fileRow(f,remove=false){
+  let show=isPic(f)||mime(f)==='application/pdf';
+  return `<div class="file">${isPic(f)?photo(f):square('file')}${btn(show?'preview':'download',`<b class="cut">${esc(f.name)}</b><small>${size(f.size)} · ${esc(pretty(f.date))}</small>`,'',f.id,'grow')}${ib('download','download','다운로드',f.id)}${remove?ib('removeFile','x','첨부 해제',f.id):''}</div>`
+}
+
+async function saveEdit(){
+  const e=edit,form=$('#editor'),r=readForm();
+  if(r.t===2)updateGrading(form);
+  if(!form.reportValidity())return;
+  r.name=r.name.trim();if(r.org)r.org=r.org.trim();
+  const error=(k,msg)=>{let el=form.elements.namedItem(k);el.setCustomValidity(msg);el.reportValidity();el.setCustomValidity('')};
+  if(!r.name)return error('name','이름을 입력해 주세요.');
+  if(r.t===7&&!r.org)return error('org','동아리명을 입력해 주세요.');
+  for(let k of ['date','end','acquired'])if(r[k]&&!/^\d{4}-\d{2}-\d{2}$/.test(r[k]))return error(k,'네 자리 연도를 입력해 주세요.');
+  if(r.end&&r.end<r.date)return error('end','종료일은 시작일 이후여야 합니다.');
+  if(!r.t&&r.endY&&r.startY&&r.endY<r.startY)return error('endY','졸업 연도를 확인해 주세요.');
+  if(r.link&&!/^https?:\/\/[^/\s]+/i.test(r.link))return error('link','http 또는 https 주소만 등록할 수 있습니다.');
+  if(r.t===3&&!live(r.course))return error('course','현재 등록된 과목을 선택해 주세요.');
+  if(r.t===2){
+    r.retake=!!r.original;if(r.original==='unlinked')r.original='';
+    if(r.slots.some(l=>l.from>=l.to))return showToast('수업 종료 시간이 시작 시간보다 늦어야 합니다.',true);
+    let x=live(r.original),seen=new Set([r.id]);
+    while(x){if(seen.has(x.id)||termKey(x)>termKey(r))return error('original','이전 학기의 원과목을 확인해 주세요.');seen.add(x.id);x=live(x.original)}
+  }
+  if(r.sample&&!(await confirmBox('예시 기록 수정','수정한 기록은 개인 기록으로 남습니다. 연결된 다른 예시 기록은 예시 삭제 시 함께 사라질 수 있습니다.','저장')))return;
+  delete r.sample;r.updated=Date.now();clearTimeout(e.timer);
+  await commit(s=>{if(r.t===0)s.p=r;else{let i=s.rows.findIndex(x=>x.id===r.id);if(i<0)s.rows.push(r);else s.rows[i]=r}delete s.drafts[e.key]},new Map(pending));
+  clearTimeout(e.timer);dismiss(e.d);edit=null;pending.clear();F={};
+  if(r.t===4&&page===4){chosen=calAnchor=r.date;range='day'}
+  render();refreshDetails();if($('#globalQ'))$('#globalQ').oninput();showToast('저장했습니다.')
+}
+
+// 과목별 학습 공간과 공통 목록
+function searchText(r){
+  const words=[...Object.values(r).filter(x=>typeof x==='string'||typeof x==='number'),...(r.files||[]).map(x=>x.name),live(r.course)?.name,live(r.ref)?.name,menus[r.t],r.term?term(r):''];
+  return words.join(' ').toLowerCase()
+}
+
+function matches(r,q){return q.trim().toLowerCase().split(/\s+/).every(x=>searchText(r).includes(x))}
+
+function filterBar(t){
+  let a=rows(t),cs=rows(2),hasC=t!==2&&t!==9,terms=t===2?cs:hasC?cs:[],years=unique(a.map(r=>String(r.year||r.date?.slice(0,4)))).sort().reverse();
+  const sel=(k,arr,str)=>`<select aria-label="${str}" data-filter="${k}">${options(arr,F[k],str)}</select>`;
+  return `<div class="filters"><input type="search" data-filter="q" placeholder="제목, 내용, 태그 검색" aria-label="목록 검색" value="${esc(F.q)}">${sel('year',years,'전체 연도')}${terms.length?sel('term',unique([...terms].sort((a,b)=>termKey(b)-termKey(a)).map(term)),'전체 학기'):''}${sel('cat',unique([...S.cats[t],...a.map(r=>r.cat)]),'전체 분류')}${hasC?sel('course',cs.map(r=>[r.id,r.name+' · '+term(r)]),'전체 과목'):''}${[6,7,8,9].includes(t)?sel('org',unique(a.map(r=>r.org)),'전체 단체'):''}${sel('sort',[['old','오래된 순'],['fav','즐겨찾기']],'최신순')}${ib('clear','undo','필터 초기화')}</div>`
+}
+
+function filtered(t){
+  let a=rows(t).filter(r=>(!F.q||matches(r,F.q))&&(!F.year||String(r.year||r.date?.slice(0,4))===F.year)&&(!F.term||term(t===2?r:live(r.course)||{})===F.term)&&(!F.cat||r.cat===F.cat)&&(!F.org||r.org===F.org)&&(!F.course||r.course===F.course)&&(F.sort!=='fav'||r.star));
+  return a.sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||(F.sort==='old'?-1:1)*((t===2?termKey(b)-termKey(a):0)||byDate(a,b)))
+}
+
+function buttons(r){
+  return `<div class="row" style="gap:1px">${ib('pin','pin',r.pinned?'고정 해제':'상단 고정',r.id,'sm '+(r.pinned?'selected':''))}${ib('star','star',r.star?'즐겨찾기 해제':'즐겨찾기',r.id,'sm '+(r.star?'gold':''))}${ib('edit','pencil','수정',r.id,'sm')}${ib('delete','trash','휴지통으로 이동',r.id,'sm')}</div>`
+}
+const courseMats=r=>rows(3).filter(x=>x.course===r.id);
+const study=r=>{let a=courseMats(r);return a.length?Math.round(100*a.filter(x=>x.reviewed).length/a.length):0};
+
+function card(r){
+  let t=r.t,f=r.files.find(isPic),meta=t===2?[term(r),r.credit+'학점',r.prof]:t===3?[live(r.course)?.name,r.week?r.week+'주차':'',r.exam]:[r.org,live(r.course)?.name,r.role],progress=t===8?+r.progress:t===3?+r.understanding:t===2?study(r):null;
+  return `<article class="record">${f?photo(f,'pic'):''}<div class="between wrap"><div class="tools">${badge(r.cat)}${r.sample?'<small>예시</small>':''}</div>${buttons(r)}</div>
+  <button class="txt" data-act="detail" data-id="${esc(r.id)}"><h3>${esc(r.name)}</h3><p>${join(meta)}</p>${t===2?`<p>${join((r.slots||[]).map(l=>l.day+' '+l.from+'~'+l.to))} ${esc(r.room)}</p>`:`<p>${esc(r.body||r.objective||r.result||r.concept||'')}</p>`}</button>
+  ${progress==null?'':`<div><div class="between mb small" style="margin-bottom:7px">${t===2?'복습 진행률':t===3?'이해도':'프로젝트 진행률'} <b class="blue">${progress}%</b></div>${bar(progress)}</div>`}
+  ${r.tags?'<div class="tools">'+chips(r.tags)+'</div>':''}
+  <div class="between tail wrap"><small>${t===2?'자료 '+courseMats(r).length+'개 · '+esc(r.grade||'성적 미입력'):join([pretty(r.date),pretty(r.end)],' ~ ')}${r.files.length?' · 파일 '+r.files.length+'개':''}</small>${t===3?`<label class="check small"><input type="checkbox" data-review="${esc(r.id)}" ${r.reviewed?'checked':''}>복습 완료</label>`:btn('detail','상세 보기 '+I('right'),'',r.id,'more')}</div></article>`
+}
+
+function resultList(){
+  let t=page===1?2:page,a=filtered(t);
+  if(page===1)return gradeTable(a);
+  let content;
+  if(view==='time')content='<div class="timeline">'+a.map(r=>`<div class="moment"><small>${esc(pretty(r.date))}</small>${card(r)}</div>`).join('')+'</div>';
+  else if(view==='group')content=unique(a.map(r=>r.org)).map(org=>{
+    let club=a.filter(r=>r.org===org),pro=rows(8).filter(r=>r.org===org);
+    return panel(org,`<div class="tools mb">${btn('clubAdd','활동 추가','plus',org,'btn sm')}${btn('clubProject','프로젝트 추가','plus',org,'btn sm')}</div><div class="listCards">${[...club,...pro].map(card).join('')}</div>`,badge('활동 '+club.length+' · 프로젝트 '+pro.length))
+  }).join('');
+  else content=`<div class="listCards">${a.map(card).join('')}</div>`;
+  return a.length?content:panel('',empty(rows(t).length?'조건에 맞는 기록이 없습니다.':'상단 추가 버튼으로 첫 기록을 남겨 보세요.',rows(t).length?btn('clear','필터 초기화'):addBtn(t)))
+}
+
+function catalog(){
+  let t=page,latest=t===3?S.recent.map(live).filter(Boolean).slice(0,4):[],syllabi=t===3?rows(2).filter(x=>x.files.length&&(!F.course||F.course===x.id)):[];
+  return `<div class="between wrap toolbar"><div class="tools"><h2>${t===3?'학습 자료':t===2?'과목별 학습 공간':menus[t]}</h2>${badge(rows(t).length+'개')}</div><div class="tools">${t>4?seg('view',{cards:'카드',time:'타임라인',...(t===7?{group:'동아리별'}:{})},view):''}${addBtn(t,t===9?'경력 추가':t===5?'활동 추가':undefined)}</div></div>
+  ${latest.length?`<div class="wrap"><small>최근 열어본 자료</small>${latest.map(r=>btn('detail',esc(r.name),'file',r.id,'btn sm')).join('')}</div>`:''}
+  ${syllabi.length?panel('',`<details><summary>수강 과목에 등록한 강의계획서 및 자료 (${syllabi.length}과목)</summary>${syllabi.map(x=>'<h4 class="mt">'+esc(x.name)+'</h4>'+x.files.map(f=>fileRow(f)).join('')).join('')}</details>`):''}
+  ${filterBar(t)}<div id="results" class="stack">${resultList()}</div>`
+}
+
+function info(r){
+  return (r.t===2&&r.retake&&!r.original?'<dt>재수강</dt><dd>원기록 없음</dd>':'')+schema(r).filter(f=>f.k&&!['weight','method','assessmentMemo'].includes(f.type)&&!['name','cat','tags','star','pinned'].includes(f.k)&&r[f.k]!==''&&r[f.k]!=null&&(!Array.isArray(r[f.k])||r[f.k].length)).map(f=>{
+    let v=r[f.k],s=esc(v);
+    if(['ref','course','original'].includes(f.type))s=live(v)?btn('detail',esc(live(v).name),'',v,'blue'):'연결된 기록 없음';
+    if(f.type==='slots')s=join(v.map(l=>l.day+' '+l.from+'~'+l.to),'<br>');
+    if(f.type==='check')s=v?'완료':'미완료';
+    if(f.type==='percent')s=Number(v)+'%';
+    if(f.type==='url'&&/^https?:\/\/[^/\s]+/i.test(v))s=`<a href="${esc(v)}" rel="noopener noreferrer" target="_blank">${esc(v)} ↗</a>`;
+    return `<dt>${esc(f.label)}</dt><dd>${s}</dd>`
+  }).join('')
+}
+
+function detailHtml(r){
+  let course=r.t===2,mats=courseMats(r),related=active().filter(x=>x.course===r.id&&x.t>4),tasks=rows(4).filter(x=>x.course===r.id||x.ref===r.id).sort(taskSort),club=r.t===7?active().filter(x=>x.id!==r.id&&[7,8].includes(x.t)&&x.org===r.org):[];
+  const evaluation=course?gradingBox(r,false):'';
+  let linkPart=(title,content,b='')=>`<hr><div class="head"><h3>${title}</h3>${b}</div><div>${content||'<small>아직 등록된 항목이 없습니다.</small>'}</div>`;
+  return `<div class="between wrap mb"><div class="tools">${badge(r.cat)}${r.sample?badge('예시 데이터','orange'):''}</div>${buttons(r)}</div>
+  ${r.t===4?`<div class="wrap mb">${due(r)}${btn('finish',status(r)?'완료 취소':'완료로 표시','check',r.id,'btn sm')}</div>`:''}
+  ${course?`<div class="note mb">${join([r.prof,r.credit+'학점',r.grade||'성적 미입력','복습 '+study(r)+'%'])}<div style="margin-top:8px">${bar(study(r))}</div></div>`:''}
+  <dl>${info(r)}</dl><div class="tools mt">${chips(r.tags)}</div>
+  ${evaluation?linkPart('평가 방법과 비율',evaluation):''}
+  ${r.files.length?linkPart(course?'강의계획서 및 첨부자료':'첨부파일',r.files.map(f=>fileRow(f)).join('')):''}
+  ${course?linkPart('강의내용 및 자료',mats.sort((a,b)=>a.week-b.week).map(itemLine).join(''),btn('newMat','자료 추가','plus',r.id,'btn sm')):''}
+  ${course||r.t>=5?linkPart('관련 일정 및 과제',tasks.map(taskLine).join(''),btn('newTask','일정 추가','plus',r.id,'btn sm')):''}
+  ${related.length?linkPart('연결된 활동과 프로젝트',related.map(itemLine).join('')):''}
+  ${r.t===7?linkPart('같은 동아리의 기록',club.map(itemLine).join(''),`<div class="tools">${btn('clubAdd','활동','plus',r.org,'btn sm')}${btn('clubProject','프로젝트','plus',r.org,'btn sm')}</div>`):''}`
+}
+
+async function detail(k){
+  let r=live(k);if(!r)return;
+  if(r.t===3&&!volatile){await commit(s=>s.recent=[k,...s.recent.filter(x=>x!==k)].slice(0,12));if(page===3)render()}
+  let d=modal(r.name,detailHtml(r));d.dataset.record=k
+}
+
+function refreshDetails(){
+  for(let d of $$('dialog[data-record]')){
+    let r=live(d.dataset.record);if(!r){dismiss(d);continue}
+    $('h2',d).textContent=r.name;$('.inside',d).innerHTML=detailHtml(r);paint(d)
+  }
+}
+
+function gradeTable(a){
+  const heads=['학기','과목명','이수 구분','학점','성적','관리'],e=evaluated(rows(2)),filt=new Set(a.map(r=>r.id)),s=stats(rows(2),r=>filt.has(r.id));
+  return panel('수강 성적',a.length?`<p class="sub mb">선택 범위 · 신청 ${s.applied}학점 · 취득 ${s.earned}학점 · 평점 ${fmt(s.avg)}</p><table><thead><tr>${heads.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${a.map(r=>{
+    let skip=r.grade&&!['P','NP'].includes(r.grade)&&!e.gpa.includes(r);
+    return '<tr>'+[esc(term(r)),btn('detail',esc(r.name),'',r.id,'txt')+(r.original||r.retake?' <small>재수강</small>':'')+(skip?' <small>평점 제외</small>':''),esc(r.cat),+r.credit,`<select aria-label="${esc(r.name)} 성적" data-grade="${esc(r.id)}">${options(grades,r.grade,'미입력')}</select>`,buttons(r)].map((v,i)=>`<td data-label="${heads[i]}">${v}</td>`).join('')+'</tr>'
+  }).join('')}</tbody></table>`:empty('과목을 추가하거나 필터를 변경해 주세요.',addBtn(2)),btn('csv','성적 CSV','download','2','btn sm'))
+}
+
+function gradePage(){
+  let s=stats(),g=goalInfo(s);
+  return `<div class="between wrap"><div class="tools"><h2>${esc(semesterLabel())}</h2>${badge(S.settings.scale+' 만점')}</div><div class="tools">${btn('sim','학점 시뮬레이션','trend')}${addBtn(2)}</div></div>
+  ${sampleNotice()}${metrics()}<div class="duo">${chart()}${panel('졸업 및 목표 평점',`<div class="stack tight">${[['총 신청 / 취득 학점',s.applied+' / '+s.earned],['교양 평균 평점',fmt(stats(rows(2),general).avg)],['졸업까지 남은 학점',g.left==null?'미설정':g.left+'학점'],['목표 평점 달성률',g.target==null?'미설정':g.target+'%'],['향후 필요 평점',g.need]].map(([n,v])=>`<div class="between"><span class="sub">${n}</span><b>${v}</b></div>`).join('')}${bar(g.rate)}<small>잔여 학점이 모두 평점에 반영된다고 가정합니다. 재수강 변경 및 추가 P/NP는 제외한 추정치입니다.</small></div>`,ib('rules','gear','평점 기준 설정'))}</div>${filterBar(2)}<div id="results">${resultList()}</div>`
+}
+
+function simOpen(){
+  simRows=structuredClone(rows(2)).sort((a,b)=>termKey(b)-termKey(a));
+  modal('학점 시뮬레이션','<div class="note">예상 성적을 바꾸거나 가상 과목을 추가해 보세요. 실제 성적에는 반영되지 않습니다.</div><div id="simList" class="mt"></div>',`<b id="simVal"></b>${btn('simAdd','가상 과목','plus','','btn primary')}`);
+  simDraw()
+}
+
+function simDraw(){
+  $('#simList').innerHTML=simRows.map((r,i)=>`<div class="line wrap"><div class="grow">${esc(r.name)}<small>${r.virtual?'가상 과목':esc(term(r))+' · '+r.credit+'학점'}</small></div>${r.virtual?`<select aria-label="학점" data-simcredit="${i}">${options(Array.from({length:12},(_,j)=>(j+1)*.5),r.credit)}</select>`:''}<select aria-label="예상 성적" data-sim="${i}">${options(grades,r.grade,'미입력')}</select>${r.virtual?ib('simDel','x','가상 과목 제거',i):''}</div>`).join('')||empty('가상 과목을 추가하세요.');simUpdate()
+}
+
+function simUpdate(){let s=stats(simRows);$('#simVal').textContent='예상 누적 '+fmt(s.avg)+' · 취득 '+s.earned+'학점'}
+
+// 기간이 있는 활동은 시작일과 종료일을 달력에 표시한다.
+function events(){
+  return active().filter(r=>r.t>=4).flatMap(r=>r.t===4?[r]:[{...r,event:r.end?'시작':'활동'},...(r.end&&r.end!==r.date?[{...r,event:'종료',date:r.end}]:[]),...(r.acquired&&r.acquired!==r.date?[{...r,event:'취득',date:r.acquired}]:[])]).filter(r=>r.date).sort(taskSort)
+}
+
+function schedule(){
+  let d=date(calAnchor),first=iso(new Date(d.getFullYear(),d.getMonth(),1)),begin=monday(tab==='month'?first:calAnchor),num=tab==='month'?Math.ceil((diff(iso(new Date(d.getFullYear(),d.getMonth()+1,0)),begin)+1)/7)*7:7,ev=events(),start=monday(today());
+  let hd=tab==='month'?d.getFullYear()+'년 '+(d.getMonth()+1)+'월':tab==='week'?pretty(begin)+' ~ '+short(shift(begin,6)):semesterLabel();
+  let content=tab==='table'?`<div class="listCards">${Array.from({length:7},(_,i)=>{let s=shift(start,i);return panel(dow(s)+'요일',classesOn(s).map(classLine).join('')||'<small>등록된 수업 없음</small>',dow(s)===dow(today())?badge('오늘'):'')}).join('')}</div>`:
+  `<div class="cal ${tab}">${[...days.slice(1),days[0]].map(x=>'<div>'+x+'</div>').join('')}${Array.from({length:num},(_,i)=>{
+    let s=shift(begin,i),ds=ev.filter(r=>r.date===s),cl=tab==='week'?classesOn(s):[],cnt=tab==='week'?100:3;
+    let tags=[...cl.map(l=>badge(l.from+' '+l.r.name,'green')),...ds.map(r=>badge((r.time?r.time+' ':'')+r.name+(r.event?' '+r.event:''),r.event?'purple':status(r)?'green':r.priority==='높음'?'orange':''))];
+    return `<button class="day ${chosen===s?'sel':''} ${s===today()?'today':''} ${tab==='month'&&s.slice(5,7)!==first.slice(5,7)?'dim':''}" data-act="day" data-id="${s}" aria-label="${longDate(s)} 일정 ${tags.length}건"><b>${Number(s.slice(8))}</b>${tags.slice(0,cnt).map(x=>x.replace('badge ','badge cut ')).join('')}${tags.length>cnt?'<small>+'+(tags.length-cnt)+'건</small>':''}</button>`
+  }).join('')}</div><div class="tools mt">${badge('일정')+badge('높은 중요도','orange')+badge('활동·프로젝트','purple')+badge('완료·수업','green')}</div>`;
+  let list=ev.filter(r=>range==='day'?r.date===chosen:range==='today'?r.date===today():range==='week'?r.date>=start&&r.date<=shift(start,6):range==='open'?r.t===4&&!status(r):true);
+  return `<div class="between wrap">${seg('cal',{month:'월간',week:'주간',table:'시간표'},tab)}<div class="tools">${tab==='table'?btn('profile','학기 변경','gear'):''}${addBtn(tab==='table'?2:4)}</div></div>`+
+  panel('',`<div class="between wrap mb"><div class="row">${tab==='table'?'':ib('move','left','이전',-1)}<h2>${esc(hd)}</h2>${tab==='table'?'':ib('move','right','다음',1)}</div>${tab==='table'?'<small>현재 학기 기준 · 과목에서 수업 시간을 수정하세요.</small>':btn('today','오늘','','','btn sm')}</div>`+content)+
+  panel(range==='day'?longDate(chosen):({today:'오늘 할 일',week:'이번 주 일정',open:'남은 과제와 일정',all:'전체 일정'})[range],
+  `<div>${range==='day'&&tab==='week'?classesOn(chosen).map(classLine).join(''):''}${list.map(r=>r.t===4?taskLine(r):`<div class="line">${badge(r.event,'purple')}${btn('detail','<b class="cut">'+esc(r.name)+'</b><small>'+label(r)+'</small>','',r.id,'grow')}<small>${pretty(r.date)}</small></div>`).join('')||empty('이 기간에 등록된 일정이 없습니다.',addBtn(4))}</div>`,seg('range',{day:'선택일',today:'오늘',week:'이번 주',open:'미완료',all:'전체'},range))
+}
+// 포트폴리오의 배열 순서와 공개 항목은 원본 데이터와 분리해 보존한다.
+const sections={cover:'표지',bio:'개인 프로필',intro:'자기소개',school:'학력',score:'학업 성취도',skill:'기술 및 역량',class:'교과 활동',extra:'비교과 활동',outside:'대외활동',club:'동아리 활동',design:'프로젝트',work:'실무 경험',award:'자격증 및 수상 경력',history:'성장 타임라인',goal:'향후 목표 및 진로 계획'};
+const presets={'대학생활 전체 기록용':Object.keys(sections),'취업 지원용':'cover bio intro skill design work club award school goal'.split(' '),'대학원 진학용':'cover bio school score skill design work class award goal'.split(' '),'프로젝트 및 설계 역량 중심':'cover bio skill design club work award goal'.split(' '),'사용자 직접 구성':Object.keys(sections)};
+
+function layout(name='대학생활 전체 기록용'){let on=presets[name];return {name,order:unique([...on,...Object.keys(sections)]),off:Object.keys(sections).filter(k=>!on.includes(k)),hidden:[],items:{}}}
+
+function sectionFor(r){
+  if(r.t===2)return 'score';
+  if(r.t===5)return purpose(r)==='교과'?'class':'extra';
+  if(r.t===9)return ['인턴','아르바이트','현장실습','학부연구생','기타경력'].includes(purpose(r))?'work':'award';
+  return ({6:'outside',7:'club',8:'design'})[r.t]
+}
+
+function sectionRows(k,l){
+  let order=l.items[k]||[],a=active().filter(r=>sectionFor(r)===k).sort(byDate);
+  return [...order.map(i=>a.find(r=>r.id===i)).filter(Boolean),...a.filter(r=>!order.includes(r.id))]
+}
+
+function sortControl(k,title,checked,type,i,length){
+  return `<div class="sort"><label class="check"><input type="checkbox" data-visible="${esc(k)}" data-kind="${type}" ${checked?'checked':''}>${esc(title)}</label>${i?ib('raise','up','위로 이동',k,'sm'):''}${i<length-1?ib('lower','down','아래로 이동',k,'sm'):''}</div>`
+}
+
+function portContent(){
+  let p=S.p,l=S.layout||layout(),st=stats(),enabled=k=>!l.off.includes(k),data=active().filter(r=>r.t>=5&&!l.hidden.includes(r.id)&&enabled(sectionFor(r))),visible=k=>sectionRows(k,l).filter(r=>!l.hidden.includes(r.id));
+  function article(r){
+    let detail=['objective','role','place','body','tools','tech','requirements','process','analysis','issue','solution','changes','output','result','contribution','lessons','review','improve','link','tags'];
+    return `<article><h3>${esc(r.name)}</h3><small>${join([r.org,r.cat,pretty(r.acquired||r.date)+(r.end?' ~ '+pretty(r.end):'')])}</small>${schema(r).filter(f=>detail.includes(f.k)&&r[f.k]).map(f=>`<p><b>${esc(f.label)}</b>${esc(r[f.k])}</p>`).join('')}${r.files.some(isPic)?'<div class="gallery mt">'+r.files.filter(isPic).map(f=>photo(f,'')).join('')+'</div>':''}</article>`
+  }
+  const fixed={
+    cover:!p.name&&!st.count&&!data.length?'':`<div class="cover"><b class="blue">학교생활 포트폴리오</b><h1>${esc(p.name||'나의 기록')}</h1><h3>${join([p.school,p.dept])}</h3><p class="mt">${esc(p.job)}</p></div>`,
+    bio:!p.name?'':`<div class="row">${p.files.length?avatar(true):''}<div><h3>${esc(p.name)}</h3><p>${join([p.job,p.interests])}</p></div></div>`,
+    intro:esc(p.intro),school:join([p.school,p.dept,p.startY?p.startY+'년 입학':'',p.endY?p.endY+'년 졸업 예정':'']),
+    score:!st.count?'':`<h3>누적 평점 ${fmt(st.avg)} / ${S.settings.scale} · 전공 ${fmt(stats(rows(2),major).avg)} · 취득 ${st.earned}학점</h3><div class="mt">${visible('score').map(r=>`<div class="between line"><span>${esc(r.name)} <small>${esc(term(r))}</small></span><b>${Number(r.credit)}학점 · ${esc(r.grade||'수강 중')}</b></div>`).join('')}</div>`,
+    skill:esc(p.skills),goal:esc(p.goal),
+    history:data.length?`<div class="timeline">${data.sort(byDate).reverse().map(r=>`<div class="moment"><small>${pretty(r.date)}</small><h4>${esc(r.name)}</h4>${join([r.org,r.role])}</div>`).join('')}</div>`:''
+  };
+  return `<div class="sheet">${l.order.filter(enabled).map(k=>{
+    let body=fixed[k]??visible(k).map(article).join('');
+    return !body?'':k==='cover'?body:`<section><h2>${sections[k]}</h2><div class="${['intro','goal','skill'].includes(k)?'pre':''}">${body}</div></section>`
+  }).join('')||'<p>아직 표시할 내용이 없습니다. 프로필과 기록을 입력한 뒤 출력 항목을 선택해 주세요.</p>'}</div>`
+}
+
+function portfolio(){
+  let l=S.layout||layout();
+  return `<div class="between wrap"><div class="tools"><select id="preset" aria-label="용도별 구성">${options(Object.keys(presets),l.name)}</select>${btn('profile','프로필 수정','pencil')}</div>${btn('print','인쇄 · PDF 저장','print','','btn primary')}</div>
+  ${sampleNotice()}<div class="portgrid"><section class="panel config"><h3 class="mb">항목 선택 및 순서</h3><p class="sub small mb">화살표로 순서를 바꾸고 세부 목록에서 개별 기록을 숨길 수 있습니다. 빈 항목은 자동으로 제외됩니다.</p>
+  ${l.order.map((k,i)=>{
+    let a=sectionRows(k,l);
+    return `<div style="margin-bottom:11px">${sortControl(k,sections[k],!l.off.includes(k),'part',i,l.order.length)}${a.length?`<details data-section="${k}" style="margin:6px 0 10px 23px"><summary class="small">세부 목록 ${a.length}개</summary>${a.map((r,i)=>sortControl(r.id,r.name,!l.hidden.includes(r.id),'item',i,a.length)).join('')}</details>`:''}</div>`
+  }).join('')}<p class="note">학업 평점은 숨긴 과목까지 포함한 전체 성적입니다. 활동 사진은 공개되며 학번, 연락처와 일반 첨부파일은 출력하지 않습니다. 인쇄 전 내용을 확인하세요.</p></section>
+  <div id="previewSheet">${portContent()}</div></div>`
+}
+
+async function layoutChange(fn){
+  let opened=$$('.config details[open]').map(x=>x.dataset.section),pos=$('.config').scrollTop,y=scrollY;
+  await commit(s=>{let l=s.layout||layout();l.name='사용자 직접 구성';s.layout=fn(l)||l});render();
+  for(let d of $$('.config details'))d.open=opened.includes(d.dataset.section);
+  $('.config').scrollTop=pos;scrollTo(0,y)
+}
+
+async function printPortfolio(){
+  $('#printer').innerHTML=portContent();await paint($('#printer'));
+  await Promise.all($$('#printer img').map(img=>{img.loading='eager';return img.decode().catch(()=>null)}));window.print()
+}
+
+// 학교별 계산 정책, 분류, 복구 도구
+const backupDue=()=>!!(S.p.name||S.rows.length||Object.keys(S.drafts).length)&&(!S.backup||diff(today(),S.backup)>=30);
+
+function settings(){
+  let p=S.p,trash=S.rows.filter(r=>r.deleted),drafts=Object.entries(S.drafts),hasSample=p.sample||S.rows.some(r=>r.sample);
+  return panel('내 프로필',`<div class="row">${avatar(true)}<div><h2>${esc(p.name||'프로필을 등록해 주세요.')}</h2><p class="sub mt">${join([p.school,p.dept,p.level?p.level+'학년':'',p.term])}</p><small>${join([p.job,p.target?'목표 평점 '+p.target:'',p.total?'졸업 '+p.total+'학점':''])}</small></div></div>`,btn('profile','프로필 수정','pencil'))+
+  `<div class="two">${panel('환경 설정',`<div class="stack tight"><div class="between">화면 모드 ${btn('night',S.night?'라이트 모드':'다크 모드',S.night?'sun':'moon')}</div><div class="between">평점 기준 · ${S.settings.scale} 만점 ${btn('rules','기준 변경','gear')}</div><div class="between">분류 추가·변경·삭제 ${btn('cats','분류 관리','folder')}</div><div class="between">프로그램 원본 ${btn('source','전체 소스 코드','file')}</div></div>`)}
+  ${panel('저장 공간 및 백업',`<div class="stack tight"><div id="storage" class="sub small">저장 용량 확인 중…</div><div class="note ${backupDue()?'alert':''}">마지막 백업 내보내기 · ${esc(S.backup||'없음')}<br>기기 변경, 브라우저 데이터 삭제, 저장 공간 부족으로 기록을 잃을 수 있습니다. 한 달에 한 번 이상 백업하세요.</div><div class="tools">${btn('backup','전체 백업','download','','btn primary')}${btn('restore','백업 복원','upload')}${btn('csv','성적 CSV','download','2')+btn('csv','활동 CSV','download','5')}</div></div>`)}</div>`+
+  panel('임시 저장 및 휴지통',`<details><summary>작성 중인 기록 ${drafts.length}개</summary>${drafts.map(([k,r])=>`<div class="line"><span class="grow">${esc(r.name||names[r.t])}</span>${btn('resume','이어 쓰기','pencil',k,'btn sm')}${ib('eraseDraft','trash','임시 기록 삭제',k)}</div>`).join('')||'<small>작성 중인 기록이 없습니다.</small>'}</details><hr><details id="bin"><summary>휴지통 ${trash.length}개</summary>${trash.sort((a,b)=>b.deleted-a.deleted).map(r=>`<div class="line wrap"><div class="grow"><b>${esc(r.name)}</b><small>${menus[r.t]} · ${iso(new Date(r.deleted))}</small></div>${btn('undelete','복구','undo',r.id,'btn sm')}${btn('erase','영구 삭제','trash',r.id,'btn sm bad')}</div>`).join('')||'<small>휴지통이 비어 있습니다.</small>'}</details>`)+
+  panel('예시 데이터 및 초기화',`<div class="stack tight"><p class="sub">예시 데이터는 사용법을 보여 주는 가상 기록입니다. 예시만 삭제하면 직접 저장한 기록은 남습니다. 예시와 연결된 항목은 연결이 해제될 수 있습니다.</p><div class="tools">${hasSample?btn('sampleOff','예시 데이터 지우기','trash'):btn('sampleOn','예시 데이터 불러오기','plus')}${btn('reset','전체 데이터 초기화','trash','','btn bad')}</div></div>`)+
+  panel('사용 안내',`<div class="stack tight sub"><p>① 프로필에서 학년, 현재 수강 연도와 학기를 정한 뒤 수강 과목을 추가하세요. 강의실과 요일별 시간을 입력하면 시간표가 만들어집니다.</p><p>② 강의자료에 여러 파일을 추가하고 과목에서 필기, 시험, 과제를 관리하세요. 동아리와 프로젝트는 같은 단체명을 사용하면 함께 표시됩니다.</p><p>③ 포트폴리오에서 출력 항목을 확인한 다음 인쇄에서 A4 및 PDF로 저장을 선택하세요. 머리글과 바닥글을 끄면 깔끔하게 출력됩니다.</p><p>④ 같은 브라우저와 프로필에서 이 파일을 열어 주세요. 시크릿 창, 휴대폰 파일 미리보기, 파일 경로 변경 시 저장 데이터가 보이지 않을 수 있습니다. 백업은 암호화되지 않으므로 개인 공간에 보관하세요.</p></div>`)
+}
+
+async function storageInfo(){
+  let b=allFiles(S).reduce((n,f)=>n+f.size,0)+new Blob([JSON.stringify(S)]).size,estimate;
+  try{estimate=await navigator.storage?.estimate()}catch{}
+  if($('#storage'))$('#storage').innerHTML=`<b>기록 및 첨부파일 약 ${size(b)}</b> · 파일 ${allFiles(S).length}개${estimate?.quota?'<br>브라우저 저장소 사용 '+size(estimate.usage)+' / 할당량 '+size(estimate.quota):''}`
+}
+
+function rules(){
+  let o=S.settings;
+  let d=modal('학교별 평점 기준',`<form id="ruleForm" class="formgrid">
+  ${fieldWrap('평점 만점',`<select id="scale">${options(['4.5','4.3'],o.scale)}</select>`)}
+  ${fieldWrap('소수 둘째 자리 표시',`<select id="digits">${options(['반올림','버림'],o.digits)}</select>`)}
+  ${fieldWrap('재수강 평점 반영 방식',`<select id="retake">${options(['마지막 성적','최고 성적','모든 성적'],o.retake)}</select>`,false,true)}
+  <p class="note full">과목의 ‘재수강 원과목’을 지정해야 같은 과목으로 계산합니다. 미입력 재수강은 성적 확정 전까지 원성적을 유지합니다. 모든 성적을 반영해도 취득 학점은 한 번만 인정합니다. P는 취득만, NP는 둘 다 제외, F는 평점만 반영합니다.</p>
+  <div class="between full"><h3>성적별 환산 점수</h3>${btn('defaultPoints','기본값','undo','','btn sm')}</div><div class="three full" id="pointFields"></div>
+  <p class="sub small full">± 등급의 환산값은 예시입니다. 학교 기준에 맞게 조정하세요. 만점을 변경하면 기본값으로 돌아가며 목표가 만점보다 높으면 만점으로 낮아집니다.</p></form>`,btn('close','취소')+btn('saveRules','기준 저장','check','','btn primary'));
+  $('#scale').onchange=()=>pointFields(defaultPoints($('#scale').value));pointFields(points());$('#ruleForm').onsubmit=e=>e.preventDefault()
+}
+
+function pointFields(pt){
+  $('#pointFields').innerHTML=grades.slice(0,13).map(g=>fieldWrap(g,`<input type="number" required min="0" step="0.01" max="${$('#scale').value}" value="${+pt[g]}" data-point="${g}" ${g==='F'?'readonly':''}>`)).join('')
+}
+
+function cats(t=2){
+  let d=modal('분류 관리',`<select id="categoryType" class="mb" aria-label="메뉴">${options(types.map(x=>[x,menus[x]]),t)}</select>
+  <div class="note mb">이름을 바꾸면 기존 기록에도 반영됩니다. 분류를 삭제해도 기록은 원래 분류명으로 남습니다. 성적과 출력 분류는 전공·교양, 교과, 자격증 등 기본 명칭을 기준으로 구분합니다.</div><div id="catList"></div><div class="row mt"><input class="grow" id="newCat" maxlength="40" placeholder="새 분류명">${btn('catAdd','추가','plus','','btn primary')}</div>`,'','smallwin');
+  $('#categoryType').onchange=catList;catList()
+}
+
+function catList(){
+  let t=+$('#categoryType').value;
+  $('#catList').innerHTML=S.cats[t].map((v,i)=>`<div class="line"><input class="grow" maxlength="40" aria-label="분류 이름" value="${esc(v)}">${btn('catRename','변경','',i,'btn sm')}${ib('catRemove','trash','분류 삭제',i)}</div>`).join('')
+}
+
+async function catAction(a,i,b){
+  let t=+$('#categoryType').value,arr=S.cats[t],old=arr[i],v=(a==='catAdd'?$('#newCat'):b.closest('.line').querySelector('input')).value.trim();
+  if(a==='catRemove'){if(arr.length<2)throw Error('최소 한 개의 분류가 필요합니다.');if(!await confirmBox('분류 삭제',old+' 분류를 삭제할까요? 기존 기록은 유지됩니다.','삭제',true))return}
+  else if(!v||arr.includes(v))throw Error('중복되지 않는 분류명을 입력해 주세요.');
+  await commit(s=>{if(a==='catAdd')s.cats[t].push(v);else if(a==='catRemove')s.cats[t].splice(i,1);else{
+    s.categoryBase??={};
+    let mapping=s.categoryBase[t]||[],base=purpose({t,cat:old});
+    s.categoryBase[t]=[...mapping.filter(x=>![old,v].includes(x[0])),[v,base]];
+    s.cats[t][i]=v;
+    for(let r of [...s.rows,...Object.values(s.drafts)])if(r.t===t&&r.cat===old){r.cat=v}
+  }});
+  $('#newCat').value='';catList();showToast('분류를 저장했습니다.')
+}
+// 백업 형식: 고정 머리말 + UTF-8 메타데이터 길이 + JSON + 원본 파일을 순서대로 이어 붙인다.
+const magic='CAMPUS01';
+
+async function makeBackup(){
+  await queue;const snap=structuredClone(S),all=allFiles(snap);
+  snap.backup=today();
+  let meta=new TextEncoder().encode(JSON.stringify(snap)),parts=[magic,String(meta.length).padStart(12,'0'),meta];
+  for(let f of all)parts.push(await blobOf(f));
+  return new Blob(parts,{type:'application/octet-stream'})
+}
+
+function checkBackup(s){
+  const bad=()=>{throw Error('지원하지 않거나 손상된 백업입니다. 원본 파일을 확인해 주세요.')};
+  const str=(x)=>typeof x==='string',validID=k=>str(k)&&/^[\da-z]+(?:-[\da-z]+){3}$/.test(k),validDate=d=>str(d)&&/^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(date(d))&&iso(date(d))===d;
+  if(s?.version!==1||!Array.isArray(s.rows)||!s.p||!s.settings||!s.drafts||!s.cats||!Array.isArray(s.recent)||!s.recent.every(validID))bad();
+  let o=s.settings;
+  if(!str(o.scale)||!str(o.digits)||!Number.isFinite(+s.p.year)||!Number.isFinite(+s.p.endY)||!Number.isFinite(+s.p.level)||!Number.isFinite(+s.p.startY))bad();
+  if(!['4.5','4.3'].includes(o.scale)||!['마지막 성적','최고 성적','모든 성적'].includes(o.retake)||!o.points||Object.entries(o.points).some(([k,v])=>!grades.slice(0,13).includes(k)||!Number.isFinite(v)||v<0||v>+o.scale||k==='F'&&v!==0))bad();
+  if(!str(s.p.name)||(s.p.total!==''&&!(+s.p.total>0&&+s.p.total<=1000))||(s.p.target!==''&&!(+s.p.target>0&&+s.p.target<=+o.scale))||(s.p.term!==''&&!termList.includes(s.p.term)))bad();
+  for(let t of types)if(!Array.isArray(s.cats[t])||!s.cats[t].length||!s.cats[t].every(str))bad();
+  if(s.backup&&!validDate(s.backup))bad();
+  if(s.categoryBase&&!Object.values(s.categoryBase).every(a=>Array.isArray(a)&&a.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(str))))bad();
+  let ids=new Set();
+  function validate(r,draft=false,profile=false){
+    if(!Array.isArray(r.files)||!str(r.name))bad();
+    if(!profile){
+      if(!types.includes(r.t)||!validID(r.id)||!str(r.cat))bad();
+      if(!draft){
+        if(ids.has(r.id)||!validDate(r.date))bad();ids.add(r.id);
+        if(r.t===2&&(!termList.includes(r.term)||r.credit<.5||r.credit>6||!Number.isFinite(+r.year)||!Number.isInteger(r.credit*2)||r.grade&&!grades.includes(r.grade)))bad()
+      }
+    }
+    for(let [k,v] of Object.entries(r)){
+      if(['__proto__','constructor','prototype'].includes(k))bad();
+      if(k!=='slots'&&k!=='files'&&v!=null&&!['boolean','string','number'].includes(typeof v))bad();
+      if(['date','end','acquired'].includes(k)&&v&&!validDate(v))bad();
+      if(['area','time','org','tags','link'].includes(k)&&!str(v))bad();
+      if(['course','ref','original'].includes(k)&&v&&!validID(v)&&!(draft&&v==='unlinked'))bad()
+    }
+    if(r.slots&&(!Array.isArray(r.slots)||!r.slots.every(l=>days.includes(l.day)&&str(l.from)&&str(l.to))))bad();
+    for(let f of r.files)if(!validID(f.id)||!str(f.name)||!validDate(f.date)||!Number.isSafeInteger(f.size)||f.size<0)bad()
+  }
+  validate(s.p,false,true);s.rows.forEach(r=>validate(r));
+  for(let [k,r] of Object.entries(s.drafts)){if(!validID(k)&&!/^new[2-9]$|^profile$/.test(k))bad();validate(r,true,k==='profile')}
+  if(s.layout){let l=s.layout;if(!Object.hasOwn(presets,l.name)||!Array.isArray(l.order)||!l.order.every(k=>Object.hasOwn(sections,k))||!Array.isArray(l.off)||!Array.isArray(l.hidden)||!l.hidden.every(validID)||!l.items||!Object.values(l.items).every(a=>Array.isArray(a)&&a.every(validID)))bad()}
+}
+
+async function readBackup(file){
+  if((await file.slice(0,8).text())!==magic)throw Error('학교생활 포트폴리오 백업 파일이 아닙니다.');
+  const n=Number(await file.slice(8,20).text());if(!Number.isSafeInteger(n)||n<=0||n>file.size-20)throw Error('백업 크기가 올바르지 않습니다.');
+  let s;try{s=JSON.parse(await file.slice(20,20+n).text());checkBackup(s)}catch{throw Error('백업 정보가 잘못되었습니다. 현재 데이터는 유지됩니다.')}
+  let pos=20+n,blobs=new Map();
+  for(let f of allFiles(s)){blobs.set(f.id,file.slice(pos,pos+f.size));pos+=f.size}
+  if(pos!==file.size)throw Error('백업에 누락된 파일 또는 잘못된 첨부파일이 있습니다.');
+  return {s,blobs}
+}
+
+async function restoreFile(file){
+  let {s,blobs}=await readBackup(file);
+  if(!await confirmBox('백업 복원',`${!s.emptyStart&&s.rows.some(r=>r.sample)?'구버전 자동 예시 기록은 복원에서 제외됩니다. ':''}기록 ${s.rows.length}개, 첨부파일 ${blobs.size}개를 확인했습니다.\n현재 데이터와 휴지통이 모두 교체됩니다. 필요한 기록을 백업했는지 확인하세요.`,'교체하고 복원',true))return;
+  await replaceState(initialState(s),blobs);navigate(0);showToast('백업을 복원했습니다.')
+}
+
+function replaceState(s,blobs=new Map()){return commit(d=>{for(let k of Object.keys(d))delete d[k];Object.assign(d,s)},blobs,true)}
+
+function exportCSV(t){
+  let a=active().filter(r=>t===2?r.t===2:r.t>=5),keys=new Map();
+  for(let kind of t===2?[2]:[5,6,7,8,9])for(let f of schema({t:kind}))if(f.k&&!keys.has(f.k))keys.set(f.k,t!==2&&f.k==='org'?'단체·기관':t!==2&&f.k==='name'?'명칭':f.label);
+  if(t===2)keys.set('retake','재수강 여부');
+  const quote=x=>{let s=String(x??'');if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+  let cells=[['메뉴',...keys.values(),'첨부파일명',...(t===2?['환산점수']:[])],...a.map(r=>[menus[r.t],...[...keys.keys()].map(k=>k==='retake'?r.original||r.retake?'예':'아니요':k==='slots'?r.slots?.map(l=>l.day+' '+l.from+'~'+l.to).join(', '):['course','original'].includes(k)?live(r[k])?.name:typeof r[k]==='boolean'?r[k]?'예':'아니요':r[k]),r.files.map(f=>f.name).join(', '),...(t===2?[points()[r.grade]??'']:[])])];
+  download(new Blob(['\ufeff'+cells.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),(t===2?'성적':'활동')+'_'+today()+'.csv')
+}
+
+// 통합 검색과 문서 미리보기
+function search(q=''){
+  let d=modal('통합 검색',`<label class="field"><input type="search" autofocus id="globalQ" placeholder="과목, 강의내용, 활동, 파일명, 태그 검색" value="${esc(q)}"></label><div id="hits" class="mt"></div>`);
+  const update=()=>{let q=$('#globalQ',d).value.trim(),a=active().filter(r=>q?matches(r,q):r.star||r.pinned).sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||newest(a,b));
+  $('#hits',d).innerHTML=`<h4 class="mb">${q?'검색 결과':'즐겨찾기 및 고정 기록'} ${a.length}개</h4>${q&&matches(S.p,q)?btn('profile','내 프로필','user'):''}<div>${a.map(itemLine).join('')||empty(q?'검색 결과가 없습니다.':'검색어를 입력하거나 별표로 기록을 저장하세요.')}</div>`};
+  $('#globalQ').oninput=update;update()
+}
+
+function quick(){
+  let d=modal('빠른 기록',`<div class="formgrid half">${types.map(t=>btn('add',names[t],icons[t],t,'btn')).join('')}</div>`,'','smallwin');d.dataset.quick='1'
+}
+
+function notice(){
+  let tasks=rows(4).filter(r=>!status(r)&&diff(r.date)<=7).sort(taskSort);
+  modal('알림',`<h3 class="mb">미완료 및 7일 이내 일정</h3><div id="noticeList">${tasks.map(taskLine).join('')||empty('마감이 임박한 일정이 없습니다.')}</div>${backupDue()?`<div class="note mt">브라우저 기록은 사라질 수 있으니 정기 백업을 권장합니다.<div class="mt">${btn('go','데이터 관리','gear',11,'btn sm')}</div></div>`:''}`,'','smallwin')
+}
+
+function getFile(k){return [...(edit?.r.files||[]),...allFiles(S)].find(f=>f.id===k)}
+
+async function preview(k){
+  let f=getFile(k);if(!f)return;
+  let u=await urlFor(f),html=isPic(f)?`<div class="zoom"><img src="${esc(u)}" alt="${esc(f.name)}" data-act="zoom"></div>`:mime(f)==='application/pdf'?`<iframe title="PDF 미리보기" src="${esc(u)}" style="width:100%;height:65vh;border:none"></iframe><p class="sub small">미리보기가 지원되지 않는 브라우저에서는 다운로드해 주세요.</p>`:'';
+  modal(f.name,html,`<small>${size(f.size)} · ${pretty(f.date)}</small>${btn('download','다운로드','download',k,'btn primary')}`,'largewin')
+}
+
+async function modify(k,change){
+  await commit(s=>{let r=s.rows.find(x=>x.id===k);if(r){change(r);r.updated=Date.now()}});
+  render();refreshDetails();
+  if($('#noticeList'))$('#noticeList').innerHTML=rows(4).filter(r=>!status(r)&&diff(r.date)<=7).sort(taskSort).map(taskLine).join('')||empty('확인할 일정이 없습니다.');
+  if($('#globalQ'))$('#globalQ').oninput();showToast('저장했습니다.')
+}
+
+function sourceViewer(){
+  let d=modal('전체 소스 코드','<p>아래 코드 전체를 UTF-8 형식의 HTML 파일로 저장하면 실행됩니다. 개인 기록은 별도로 백업하세요.</p><pre tabindex="0"><code></code></pre>',btn('saveSource','HTML 저장','download')+btn('copy','전체 복사','copy','','btn primary'),'largewin');$('code',d).textContent=source
+}
+
+async function copySource(){
+  try{await navigator.clipboard.writeText(source);showToast('전체 코드를 복사했습니다.')}catch{
+    let r=new Range();r.selectNodeContents($('dialog code'));window.getSelection().removeAllRanges();window.getSelection().addRange(r);
+    showToast(document.execCommand('copy')?'전체 코드를 복사했습니다.':'코드를 선택했습니다. 복사 명령을 사용하세요.')
+  }
+}
+// 사용자 동작은 공통 처리기를 거쳐 진행한다.
+async function action(b){
+  let a=b.dataset.act,k=b.dataset.id,d=b.closest('dialog'),r=live(k),i=Number(k);
+  switch(a){
+    case 'menu':if(innerWidth>1000)document.body.classList.toggle('slim');else document.body.classList.toggle('opened');break;
+    case 'go':navigate(i);break;
+    case 'quick':quick();break;
+    case 'close':await closeDialog(d);break;
+    case 'night':if(volatile)S.night=!S.night;else await commit(s=>s.night=!s.night);render();break;
+    case 'search':case 'tag':search(k);break;
+    case 'notice':notice();break;
+    case 'account':modal('내 계정',`<div class="row mb">${avatar(true)}<div><h2>${esc(S.p.name||'내 프로필')}</h2><p class="sub">${join([S.p.school,S.p.dept])}</p></div></div><div class="stack tight">${btn('profile','프로필 수정','user')}${btn('go','포트폴리오','case',10)}${btn('go','설정 및 데이터 관리','gear',11)}</div>`,'','smallwin').dataset.quick='1';break;
+    case 'profile':if(d?.dataset.quick)dismiss(d);await startEdit(0);break;
+    case 'add':if(d?.dataset.quick)dismiss(d);await startEdit(i);break;
+    case 'edit':await startEdit(r.t,r);break;
+    case 'clubAdd':case 'clubProject':await startEdit(a==='clubAdd'?7:8,null,{org:k});break;
+    case 'newMat':await startEdit(3,null,{course:k});break;
+    case 'newTask':await startEdit(4,null,r.t===2?{course:k}:{ref:k,course:r.course||'',cat:r.t===7?'동아리':r.t===6?'대외활동':'팀프로젝트'});break;
+    case 'detail':await detail(k);break;
+    case 'pin':case 'star':{let key=a==='pin'?'pinned':'star';await modify(k,x=>x[key]=!x[key]);break}
+    case 'delete':
+    if(await confirmBox('기록 삭제',r.name+' 기록을 휴지통으로 옮길까요? 연결된 기록은 유지되고 휴지통에서 복구할 수 있습니다.','휴지통으로 이동',true))await modify(k,x=>x.deleted=Date.now());break;
+    case 'undelete':case 'erase':
+    if(a==='erase'&&!await confirmBox('영구 삭제','기록과 첨부파일을 영구 삭제합니다. 복구할 수 없습니다.','영구 삭제',true))return;
+    await commit(s=>{if(a==='erase'){s.rows=s.rows.filter(x=>x.id!==k);delete s.drafts[k];s.recent=s.recent.filter(x=>x!==k)}else delete s.rows.find(x=>x.id===k).deleted});
+    render();$('#bin').open=true;showToast(a==='erase'?'영구 삭제했습니다.':'기록을 복구했습니다.');break;
+    case 'finish':await modify(k,x=>x.status=status(x)?'예정':'완료');break;
+    case 'slot':$('#slots').insertAdjacentHTML('beforeend',slotHtml());queueDraft();break;
+    case 'unslot':b.closest('.slot').remove();queueDraft();break;
+    case 'removeFile':if(await confirmBox('첨부 해제','이 파일을 첨부 목록에서 뺄까요?','해제')){edit.r.files=edit.r.files.filter(f=>f.id!==k);pending.delete(k);refreshFiles();queueDraft()}break;
+    case 'save':await saveEdit();break;
+    case 'discard':case 'eraseDraft':{
+      if(!await confirmBox('작성 내용 삭제','임시 저장한 변경 내용을 삭제할까요? 저장을 완료한 기존 기록은 그대로 유지됩니다.','변경 내용 삭제',true))return;
+      let key=edit?.key||k;clearTimeout(edit?.timer);await commit(s=>delete s.drafts[key]);
+      if(edit){dismiss(edit.d);edit=null;pending.clear()}render();break}
+      case 'resume':{let m=S.drafts[k];await startEdit(m.t,live(k)||null,m);break}
+      case 'download':{let f=getFile(k);download(await blobOf(f),f.name);break}
+      case 'preview':await preview(k);break;
+      case 'zoom':b.classList.toggle('enlarge');break;
+      case 'view':view=k;render();break;
+      case 'clear':F={};render();break;
+      case 'sim':simOpen();break;
+      case 'simAdd':simRows.unshift({...defaults(2),name:'추가 과목 '+(simRows.filter(x=>x.virtual).length+1),virtual:true,credit:3,grade:'A0'});simDraw();d.scrollTop=0;break;
+      case 'simDel':simRows.splice(i,1);simDraw();break;
+      case 'cal':tab=k;render();break;
+      case 'range':range=k;render();break;
+      case 'today':case 'day':chosen=calAnchor=a==='today'?today():k;range='day';render();break;
+      case 'move':{let dd=date(calAnchor);chosen=calAnchor=tab==='week'?shift(calAnchor,7*i):iso(new Date(dd.getFullYear(),dd.getMonth()+i,1));range='day';render();break}
+      case 'raise':case 'lower':await layoutChange(l=>{
+        let group=b.closest('details')?.dataset.section,arr=group?(l.items[group]=sectionRows(group,l).map(r=>r.id)):l.order;
+        let idx=arr.indexOf(k),to=idx+(a==='raise'?-1:1);if(to>=0&&to<arr.length)[arr[idx],arr[to]]=[arr[to],arr[idx]]
+      });break;
+      case 'print':await printPortfolio();break;
+      case 'rules':rules();break;
+      case 'defaultPoints':pointFields(defaultPoints($('#scale').value));break;
+      case 'saveRules':{
+        if(!$('#ruleForm').reportValidity())return;
+        let o={scale:$('#scale').value,digits:$('#digits').value,retake:$('#retake').value,points:Object.fromEntries($$('[data-point]').map(el=>[el.dataset.point,+el.value]))};
+        await commit(s=>{s.settings=o;if(s.p.target)s.p.target=Math.min(+o.scale,+s.p.target)});dismiss(d);render();showToast('평점 기준을 저장했습니다.');break}
+        case 'cats':cats();break;
+        case 'catAdd':case 'catRemove':case 'catRename':await catAction(a,i,b);break;
+        case 'sampleOn':if(await confirmBox('예시 불러오기','성적, 일정, 활동 등 가상 데이터를 추가합니다. 기존 개인 기록은 유지됩니다.','불러오기')){await commit(s=>examples(s));navigate(0);showToast('예시를 불러왔습니다.')}break;
+        case 'sampleOff':if(await confirmBox('예시 데이터 지우기','예시 프로필, 성적, 활동과 예시의 임시 기록을 삭제합니다. 직접 저장한 개인 기록은 그대로 남습니다.','예시만 삭제',true)){
+          await commit(s=>{s.rows=s.rows.filter(r=>!r.sample);if(s.p.sample)s.p=profile();for(let k in s.drafts)if(s.drafts[k].sample)delete s.drafts[k];s.recent=s.recent.filter(k=>s.rows.some(r=>r.id===k))});render();showToast('예시 데이터를 삭제했습니다.')}break;
+          case 'backup':{
+            let b=await makeBackup();download(b,'CampusPortfolio_'+today()+'.campus');await commit(s=>s.backup=today());render();showToast('백업 파일을 내보냈습니다. 다운로드를 확인해 주세요.');break}
+            case 'restore':{let input=document.createElement('input');input.type='file';input.accept='.campus,application/octet-stream';input.onchange=()=>{if(input.files.length)run(()=>restoreFile(input.files[0]))};input.click();break}
+            case 'csv':exportCSV(i);break;
+            case 'reset':if(await confirmBox('전체 데이터 초기화','모든 기록, 임시 저장, 설정, 휴지통과 첨부파일이 사라집니다. 먼저 백업해 주세요.','계속',true))modal('마지막 확인','<p class="mb">복구할 수 없습니다. 아래에 ‘초기화’를 입력하세요.</p><input id="resetWord" placeholder="초기화" autocomplete="off">',btn('close','취소')+btn('resetFinal','모두 삭제','trash','','btn danger'),'smallwin');break;
+            case 'resetFinal':if($('#resetWord').value!=='초기화')throw Error('초기화를 정확하게 입력해 주세요.');await replaceState(blank());navigate(0);showToast('데이터를 초기화했습니다.');break;
+            case 'source':sourceViewer();break;
+            case 'copy':await copySource();break;
+            case 'saveSource':download(new Blob([source],{type:'text/html;charset=utf-8'}),'CampusPortfolio.html');break
+          }
+  }
+async function run(job){
+  try{await job()}catch(e){fail(e)}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  if(b.dataset.act==='agree'){let d=b.closest('dialog');dismiss(d);d._done(true);return}
+  if(b.dataset.lock)return;
+  b.dataset.lock='1';run(()=>action(b)).finally(()=>delete b.dataset.lock)
+});
+document.addEventListener('input',e=>{
+  let el=e.target;if(el.matches('input[data-filter]')){F.q=el.value;$('#results').innerHTML=resultList();paint()}
+});
+document.addEventListener('change',e=>run(async()=>{
+  let el=e.target,v=el.value,c=el.checked,z=el.dataset;
+  if(z.filter&&el.tagName==='SELECT'){F[z.filter]=v;render()}
+  if(z.toggle)await modify(z.toggle,r=>r.status=c?'완료':'예정');
+  if(z.review)await modify(z.review,r=>r.reviewed=c);
+  if(z.grade){
+    let old=live(z.grade);
+    if(old.sample&&!await confirmBox('예시 성적 변경','변경한 과목은 예시를 지운 뒤에도 개인 기록으로 남습니다.','성적 변경')){el.value=old.grade||'';return}
+    await modify(z.grade,r=>{r.grade=v;delete r.sample})
+  }
+  if(z.sim!=null){simRows[z.sim].grade=v;simUpdate()}
+  if(z.simcredit!=null){simRows[z.simcredit].credit=+v;simUpdate()}
+  if(el.id==='preset')await layoutChange(l=>v==='사용자 직접 구성'?l:layout(v));
+  if(z.visible)await layoutChange(l=>{let key=z.kind==='part'?'off':'hidden';l[key]=l[key].filter(k=>k!==z.visible);if(!c)l[key].push(z.visible)})
+}));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')document.body.classList.remove('opened');
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!$('dialog[open]')){e.preventDefault();search()}
+});
+window.addEventListener('beforeprint',()=>{if(!$('#printer').innerHTML){$('#printer').innerHTML=portContent();paint($('#printer'))}});
+window.addEventListener('afterprint',()=>$('#printer').innerHTML='');
+let renderedDay=today();
+
+function refreshDay(){
+  if(!S||edit||$('dialog[open]')||document.hidden||today()===renderedDay)return;
+  if(chosen===renderedDay)chosen=calAnchor=today();
+  renderedDay=today();render()
+}
+setInterval(refreshDay,60000);
+window.addEventListener('focus',refreshDay);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&edit?.dirty)run(saveDraft)});
+window.addEventListener('beforeunload',e=>{if(edit?.dirty){saveDraft().catch(fail);e.preventDefault();e.returnValue=''}});
+window.addEventListener('DOMContentLoaded',async()=>{
+
+  try{
+    await openDB();S=initialState(await get('records','main'));
+  }catch(e){volatile=true;S=S||blank();console.warn('저장소를 열 수 없습니다.',e)}
+  if(location.hash==='#source')sourceViewer();
+  render()
+});
+</script>
+</body></html>
